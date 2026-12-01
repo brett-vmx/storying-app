@@ -31,8 +31,7 @@
 "Spiritual Warfare",
 "Idolatry",
 "Persecution",
-"Pain and Suffering",
-"Grief"
+"Suffering and Grief"
 ],
 "God": [
 "Father",
@@ -224,7 +223,7 @@
 "g": [
 "Faith",
 "Women",
-"Grief",
+"Suffering and Grief",
 "Old Testament"
 ],
 "som": false
@@ -309,7 +308,7 @@
 "g": [
 "Forgiveness",
 "Perseverance",
-"Pain and Suffering",
+"Suffering and Grief",
 "Old Testament"
 ],
 "som": false
@@ -512,7 +511,8 @@
 "r": "7:1-25",
 "par": [],
 "s": [
-"OT Stories"
+"OT Stories",
+"Creation to Revelation"
 ],
 "g": [
 "Faith",
@@ -553,6 +553,7 @@
 "Love",
 "Faith",
 "Women",
+"Suffering and Grief",
 "Old Testament"
 ],
 "som": false
@@ -569,7 +570,7 @@
 "Prayer",
 "Faith",
 "Women",
-"Grief",
+"Suffering and Grief",
 "Old Testament"
 ],
 "som": false
@@ -678,6 +679,7 @@
 "Prayer",
 "Faith",
 "Miracles",
+"Suffering and Grief",
 "Old Testament"
 ],
 "som": false
@@ -706,8 +708,7 @@
 "r": "20:1-30",
 "par": [],
 "s": [
-"OT Stories",
-"Creation to Revelation"
+"OT Stories"
 ],
 "g": [
 "Prayer",
@@ -760,9 +761,8 @@
 "par": [],
 "s": [],
 "g": [
-"Pain and Suffering",
+"Suffering and Grief",
 "Perseverance",
-"Grief",
 "Old Testament"
 ],
 "som": false
@@ -1717,7 +1717,7 @@
 "g": [
 "Prayer",
 "Obedience",
-"Pain and Suffering",
+"Suffering and Grief",
 "Father",
 "New Testament"
 ],
@@ -1743,7 +1743,7 @@
 "g": [
 "Son",
 "Forgiveness",
-"Pain and Suffering",
+"Suffering and Grief",
 "New Testament"
 ],
 "som": false
@@ -1933,6 +1933,7 @@
 "Resurrections",
 "Faith",
 "Women",
+"Suffering and Grief",
 "New Testament"
 ],
 "som": false
@@ -2137,7 +2138,7 @@
 "g": [
 "Miracles",
 "Resurrections",
-"Grief",
+"Suffering and Grief",
 "Women",
 "New Testament"
 ],
@@ -2278,6 +2279,7 @@
 "Miracles",
 "Healings",
 "Women",
+"Suffering and Grief",
 "New Testament"
 ],
 "som": false
@@ -2762,6 +2764,7 @@
 "Healings",
 "Faith",
 "Son",
+"Suffering and Grief",
 "New Testament"
 ],
 "som": false
@@ -2796,7 +2799,7 @@
 "g": [
 "Miracles",
 "Resurrections",
-"Grief",
+"Suffering and Grief",
 "Faith",
 "Women",
 "Son",

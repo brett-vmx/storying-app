@@ -431,8 +431,9 @@ const SET_ORDER = {
      fits, because the set follows Brett and Todd's own order (Satan's Rebellion second, the Gospels in
      their story order, Revelation last) from Misc/Updated Creation to Revelation.csv. Members and this
      list must match exactly, in both directions, or the build fails. Lamb of God was added on 22 November;
-     Gideon was cut to make room (he stays in OT Stories). */
-  'Creation to Revelation': ['B4', 'B100', 'B6', 'B8', 'B9', 'B10', 'B13', 'B16', 'B17', 'B18', 'B19', 'B23', 'B28', 'B34', 'B35', 'B37', 'B41', 'B47', 'B48', 'B101', 'F5', 'F8', 'F9', 'O8', 'F21', 'F33', 'I17', 'I18', 'I19', 'I21', 'F52', 'L32', 'O14', 'L47', 'O16', 'L57', 'I35', 'L62', 'F69', 'F70', 'F71', 'R5', 'R6', 'R11', 'R13', 'R14', 'R44', 'R45', 'R38', 'T8'],
+     Gideon was cut to make room, then swapped back in for Jehoshaphat on 1 December 2026
+     (Jehoshaphat stays in OT Stories). */
+  'Creation to Revelation': ['B4', 'B100', 'B6', 'B8', 'B9', 'B10', 'B13', 'B16', 'B17', 'B18', 'B19', 'B23', 'B28', 'B30', 'B34', 'B35', 'B37', 'B47', 'B48', 'B101', 'F5', 'F8', 'F9', 'O8', 'F21', 'F33', 'I17', 'I18', 'I19', 'I21', 'F52', 'L32', 'O14', 'L47', 'O16', 'L57', 'I35', 'L62', 'F69', 'F70', 'F71', 'R5', 'R6', 'R11', 'R13', 'R14', 'R44', 'R45', 'R38', 'T8'],
   /* The sheet's ten command rows, one story each, in the sheet's order, built from COMMANDS
      above. How To Pray is a Sermon on the Mount story, so it belongs to both sets: the sheet's
      Pray row names it. An earlier version of this set left it out, to keep the two sets apart,
