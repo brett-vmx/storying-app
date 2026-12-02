@@ -81,22 +81,6 @@
 "som": false
 },
 {
-"id": "B5",
-"slug": "the-first-people",
-"t": "The First People",
-"b": "Genesis",
-"r": "2:4-25",
-"par": [],
-"s": [],
-"g": [
-"Father",
-"Nature",
-"Women",
-"Old Testament"
-],
-"som": false
-},
-{
 "id": "B100",
 "slug": "satans-rebellion",
 "t": "Satan's Rebellion",
@@ -2608,23 +2592,6 @@
 "som": false
 },
 {
-"id": "L68",
-"slug": "jesus-ascends-to-heaven-luke",
-"t": "Jesus Ascends to Heaven",
-"b": "Luke",
-"r": "24:50-53",
-"par": [
-"Mark 16:19-20"
-],
-"s": [],
-"g": [
-"Son",
-"Worship",
-"New Testament"
-],
-"som": false
-},
-{
 "id": "O5",
 "slug": "water-into-wine",
 "t": "Water Into Wine",
@@ -3358,47 +3325,6 @@
 "som": false
 },
 {
-"id": "R28",
-"slug": "the-fortune-teller",
-"t": "The Fortune Teller",
-"b": "Acts",
-"r": "16:16-24",
-"par": [],
-"s": [
-"Paul's Journeys"
-],
-"g": [
-"Spiritual Warfare",
-"Exorcisms",
-"Persecution",
-"New Testament"
-],
-"som": false
-},
-{
-"id": "R45",
-"slug": "philippian-church",
-"t": "Philippian Church",
-"b": "Acts",
-"r": "16:11-40",
-"par": [],
-"s": [
-"Creation to Revelation"
-],
-"g": [
-"Mission",
-"Faith",
-"Women",
-"New Testament",
-"Spiritual Warfare",
-"Exorcisms",
-"Persecution",
-"Courage",
-"Worship"
-],
-"som": false
-},
-{
 "id": "R29",
 "slug": "paul-and-silas-escape-from-prison",
 "t": "Paul and Silas Escape from Prison",
@@ -3407,7 +3333,8 @@
 "par": [],
 "s": [
 "Baptism Hammer",
-"Paul's Journeys"
+"Paul's Journeys",
+"Creation to Revelation"
 ],
 "g": [
 "Courage",
@@ -3533,22 +3460,6 @@
 ],
 "g": [
 "Holy Spirit",
-"New Testament"
-],
-"som": false
-},
-{
-"id": "R37",
-"slug": "all-of-asia-hears",
-"t": "All of Asia Hears",
-"b": "Acts",
-"r": "19:8-10",
-"par": [],
-"s": [
-"Paul's Journeys"
-],
-"g": [
-"Mission",
 "New Testament"
 ],
 "som": false
@@ -3981,12 +3892,6 @@
 "b": "Mark",
 "r": "16:14-18",
 "of": "F71"
-},
-{
-"t": "Jesus Ascends to Heaven",
-"b": "Mark",
-"r": "16:19-20",
-"of": "L68"
 },
 {
 "t": "Birth of Jesus",

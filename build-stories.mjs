@@ -130,7 +130,6 @@ const STORY_IMG = {
   'Matthew|The Death of Jesus': '12-the-death-of-jesus.webp',
   'Matthew|The Resurrection': '13-resurrection.webp',
   'Exodus|The Ten Commandments + The Golden Calf': 'exodus-ten-commandments.webp',
-  'Genesis|The First People': 'genesis-the-first-people.webp',
   /* Replaced the original sunburst-themed cover with a new one in the flat-illustration
      style, as part of the Creation to Revelation art pass below. */
   'John|Lazarus Raised from the Dead': 'john-lazarus-raised.webp',
@@ -178,7 +177,6 @@ const STORY_IMG = {
   'Acts|Paul Selects Timothy': 'paul-selects-timothy.webp',
   'Acts|A Call to New Ministry': 'a-call-to-new-ministry.webp',
   "Acts|Lydia Believes": 'lydia-believes.webp',
-  'Acts|The Fortune Teller': 'the-fortune-teller.webp',
   'Acts|Paul and Silas Escape from Prison': 'paul-and-silas-escape-from-prison.webp',
   "Acts|The Attack of Jason's House": 'the-attack-of-jasons-house.webp',
   'Acts|The Bereans Love the Bible!': 'the-bereans-love-the-bible.webp',
@@ -187,7 +185,6 @@ const STORY_IMG = {
   'Acts|Paul Returns to Antioch': 'paul-returns-to-antioch.webp',
   'Acts|The Eloquent Apollos': 'the-eloquent-apollos.webp',
   'Acts|Baptism of the Holy Spirit': 'baptism-of-the-holy-spirit-pj.webp',
-  'Acts|All of Asia Hears': 'all-of-asia-hears.webp',
   'Acts|Demons Defeated': 'demons-defeated.webp',
   'Acts|The Riot': 'the-riot.webp',
   'Acts|Paul in Macedonia': 'paul-in-macedonia.webp',
@@ -350,7 +347,6 @@ const STORY_IMG = {
   'Luke|The Rich Young Ruler': 'the-rich-young-ruler.webp',
   'Luke|Blind Bartimaeus': 'blind-bartimaeus.webp',
   'Luke|Jesus Appears to Men on the Road': 'jesus-appears-to-men-on-the-road.webp',
-  'Luke|Jesus Ascends to Heaven': 'jesus-ascends-to-heaven-luke.webp',
   'Acts|Lying to the Holy Spirit': 'lying-to-the-holy-spirit.webp',
   'Acts|A Growing Church': 'a-growing-church.webp',
   'Revelation|The Great White Throne Judgment': 'the-great-white-throne-judgment.webp',
@@ -383,6 +379,10 @@ const ALT_NAMES = {
 /* Story addresses ("#slug") that were shared before a retitle, and where they go now. Add a line
    whenever a slug changes during the title review; never remove one. */
 const OLD_SLUGS = {
+  /* Retired 2 December 2026: not drafted as storying stories. */
+  'the-first-people': 'creation', 'the-fortune-teller': 'paul-and-silas-escape-from-prison',
+  'all-of-asia-hears': 'demons-defeated', 'jesus-ascends-to-heaven-luke': 'the-great-commission-ascension',
+  'philippian-church': 'paul-and-silas-escape-from-prison',
   'the-creation': 'creation', 'the-man-and-woman-sin': 'the-first-sin', 'the-birth-of-jesus': 'birth-of-jesus',
   'the-paralytic-man': 'the-paralyzed-man', 'jesus-feeds-5000': 'feeding-the-5000',
   'the-woman-at-the-well': 'the-samaritan-woman', 'the-blind-man': 'man-born-blind', 'lydias-conversion': 'lydia-believes',
@@ -433,7 +433,7 @@ const SET_ORDER = {
      list must match exactly, in both directions, or the build fails. Lamb of God was added on 22 November;
      Gideon was cut to make room, then swapped back in for Jehoshaphat on 1 December 2026
      (Jehoshaphat stays in OT Stories). */
-  'Creation to Revelation': ['B4', 'B100', 'B6', 'B8', 'B9', 'B10', 'B13', 'B16', 'B17', 'B18', 'B19', 'B23', 'B28', 'B30', 'B34', 'B35', 'B37', 'B47', 'B48', 'B101', 'F5', 'F8', 'F9', 'O8', 'F21', 'F33', 'I17', 'I18', 'I19', 'I21', 'F52', 'L32', 'O14', 'L47', 'O16', 'L57', 'I35', 'L62', 'F69', 'F70', 'F71', 'R5', 'R6', 'R11', 'R13', 'R14', 'R44', 'R45', 'R38', 'T8'],
+  'Creation to Revelation': ['B4', 'B100', 'B6', 'B8', 'B9', 'B10', 'B13', 'B16', 'B17', 'B18', 'B19', 'B23', 'B28', 'B30', 'B34', 'B35', 'B37', 'B47', 'B48', 'B101', 'F5', 'F8', 'F9', 'O8', 'F21', 'F33', 'I17', 'I18', 'I19', 'I21', 'F52', 'L32', 'O14', 'L47', 'O16', 'L57', 'I35', 'L62', 'F69', 'F70', 'F71', 'R5', 'R6', 'R11', 'R13', 'R14', 'R44', 'R29', 'R38', 'T8'],
   /* The sheet's ten command rows, one story each, in the sheet's order, built from COMMANDS
      above. How To Pray is a Sermon on the Mount story, so it belongs to both sets: the sheet's
      Pray row names it. An earlier version of this set left it out, to keep the two sets apart,
@@ -477,7 +477,7 @@ const GOSPEL_ORDER = {
   L53: 810, L54: 820, L55: 830, F56: 840, O16: 850, L56: 860, L57: 870, L58: 880, O17: 890, L59: 900,
   O19: 910, F59: 920, F60: 930, F61: 940, F62: 950, I35: 960, F64: 970, F65: 980, F66: 990, O20: 1000,
   L62: 1010, O21: 1020, O22: 1030, O23: 1040, F68: 1050, F69: 1060, F70: 1070, L66: 1080, L67: 1090, O27: 1100,
-  F71: 1110, L68: 1120,
+  F71: 1110,
 };
 
 export const STORIES_CSS = `
