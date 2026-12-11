@@ -185,7 +185,7 @@ const STORY_IMG = {
   'Acts|Paul Returns to Antioch': 'paul-returns-to-antioch.webp',
   'Acts|The Eloquent Apollos': 'the-eloquent-apollos.webp',
   'Acts|Baptism of the Holy Spirit': 'baptism-of-the-holy-spirit-pj.webp',
-  'Acts|Demons Defeated': 'demons-defeated.webp',
+  'Acts|A Whole Province Hears': 'a-whole-province-hears.webp',
   'Acts|The Riot': 'the-riot.webp',
   'Acts|Paul in Macedonia': 'paul-in-macedonia.webp',
   'Acts|A Midnight Resurrection': 'a-midnight-resurrection.webp',
@@ -210,7 +210,7 @@ const STORY_IMG = {
   '1 Kings|Elijah and the False Prophets': 'elijah-and-the-false-prophets.webp',
   'Jonah|Jonah and the Whale': 'jonah-and-the-whale.webp',
   'Daniel|The Gold Statue': 'the-gold-statue.webp',
-  "Daniel|Daniel in the Lion's Den": 'daniel-in-the-lions-den.webp',
+  'Daniel|Daniel in the Pit of Lions': 'daniel-in-the-pit-of-lions.webp',
   'Matthew|Baptism of Jesus + The Lamb of God': 'baptism-of-jesus-the-lamb-of-god.webp',
   'Matthew|Temptation of Jesus': 'temptation-of-jesus-c2c.webp',
   'Matthew|Jesus in the Garden': 'jesus-in-the-garden.webp',
@@ -220,7 +220,7 @@ const STORY_IMG = {
   'Luke|Jesus Enters Jerusalem': 'jesus-enters-jerusalem-c2c.webp',
   'Luke|The Last Supper': 'the-last-supper.webp',
   'John|Jesus and Nicodemus': 'jesus-and-nicodemus.webp',
-  'Acts|Pentecost': 'pentecost.webp',
+  "Acts|The Coming of God's Promised Spirit": 'the-coming-of-gods-promised-spirit.webp',
   'Acts|The Early Church': 'the-early-church.webp',
   'Revelation|The Second Coming + New Creation': 'the-new-creation.webp',
   /* Not a Creation to Revelation pass: these 18 finish out art for the OTHER six defined story sets (7
@@ -360,6 +360,9 @@ const ALT_NAMES = {
   'Matthew|How To Pray': ["The Lord's Prayer"],
   'Luke|Two Men Who Prayed': ['The Pharisee and the Tax Collector'],
   'Luke|Jesus Appears to Men on the Road': ['The Road to Emmaus'],
+  "Acts|The Coming of God's Promised Spirit": ['Pentecost'],
+  "Daniel|Daniel in the Pit of Lions": ["Daniel in the Lion's Den"],
+  'Acts|A Whole Province Hears': ['Demons Defeated', 'Seven Sons of Sceva', 'All of Asia Hears', 'Paul in Ephesus'],
 };
 
 /* The Commands of Christ set (the sheet's "7 Commands" block): ten commands, each a short phrase with the verse it comes from and the
@@ -379,9 +382,12 @@ const ALT_NAMES = {
 /* Story addresses ("#slug") that were shared before a retitle, and where they go now. Add a line
    whenever a slug changes during the title review; never remove one. */
 const OLD_SLUGS = {
+  /* Retitled 11 December 2026 (final reviews). */
+  'pentecost': 'the-coming-of-gods-promised-spirit', 'daniel-in-the-lions-den': 'daniel-in-the-pit-of-lions',
+  'demons-defeated': 'a-whole-province-hears',
   /* Retired 2 December 2026: not drafted as storying stories. */
   'the-first-people': 'creation', 'the-fortune-teller': 'paul-and-silas-escape-from-prison',
-  'all-of-asia-hears': 'demons-defeated', 'jesus-ascends-to-heaven-luke': 'the-great-commission-ascension',
+  'all-of-asia-hears': 'a-whole-province-hears', 'jesus-ascends-to-heaven-luke': 'the-great-commission-ascension',
   'philippian-church': 'paul-and-silas-escape-from-prison',
   'the-creation': 'creation', 'the-man-and-woman-sin': 'the-first-sin', 'the-birth-of-jesus': 'birth-of-jesus',
   'the-paralytic-man': 'the-paralyzed-man', 'jesus-feeds-5000': 'feeding-the-5000',
