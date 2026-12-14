@@ -1037,16 +1037,16 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
       <img src="../${LOGO}" alt="">
       <span class="mktext"><b>storying<span>.app</span></b><em>A library of oral Bible stories in 40 major languages</em></span>
     </a>
-    <nav>${NAV.map(([id, label]) => `<a href="../#${id}">${label}</a>`).join('')}<a href="./" class="cur">Stories</a></nav>
-    <a class="navcta" href="../#contact">Get involved</a>
+    <nav>${NAV.map(([p, label]) => `<a href="../${p}"${p === 'stories/' ? ' class="cur"' : ''}>${label}</a>`).join('')}</nav>
+    <a class="navcta" href="https://biblify.app" target="_blank" rel="noopener">Open Biblify</a>
     <button class="navburger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="navmobile" id="navMobile">
     <div class="wrap">
-      <nav>${NAV.map(([id, label]) => `<a href="../#${id}">${label}</a>`).join('')}<a href="./">Stories</a>
-        <a class="navcta" href="../#contact">Get involved</a></nav>
+      <nav>${NAV.map(([p, label]) => `<a href="../${p}"${p === 'stories/' ? ' class="cur"' : ''}>${label}</a>`).join('')}
+        <a class="navcta" href="https://biblify.app" target="_blank" rel="noopener">Open Biblify</a></nav>
     </div>
   </div>
 </header>
@@ -1054,7 +1054,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
   <div class="wrap">
     <div class="libhead">
       <h1>Stories</h1>
-      <p class="libcount"><b>${counted}</b> stories &middot; <b>${withSom}</b> including the Sermon on the Mount</p>
+      <p class="libcount"><b>${withSom}</b> stories</p>
     </div>
 
     <div class="ctrls">
@@ -1099,7 +1099,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
   <div class="wrap fbar">
     <div class="fm"><img src="../${LOGOSQ}" alt="" loading="lazy"><b>storying<span>.app</span></b></div>
     <div>An audio-based, mobile-first library of oral Bible stories in 40+ languages.</div>
-    <div><a href="mailto:brett@vmx.media">brett@vmx.media</a></div>
+    <div>hello@biblify.app</div>
   </div>
 </footer>
 <script>

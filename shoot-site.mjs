@@ -2,13 +2,14 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 
 
-const URL = 'file://' + process.cwd() + '/dist/index.html';
+const PAGES = [['index.html', 'home'], ['features/index.html', 'features'], ['pricing/index.html', 'pricing'], ['languages/index.html', 'languages'], ['about/index.html', 'about'], ['stories/index.html', 'stories']];
 const WIDTHS = [[1440, 'desktop'], [834, 'tablet'], [390, 'phone']];
 
 fs.mkdirSync('site-shots', { recursive: true });
 const b = await chromium.launch();
 
-for (const [w, name] of WIDTHS) {
+for (const [file, pname] of PAGES) for (const [w, wname] of WIDTHS) {
+  const URL = 'file://' + process.cwd() + '/dist/' + file, name = pname + '-' + wname;
   const p = await b.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
   await p.goto(URL, { waitUntil: 'load' });
   await p.waitForTimeout(300);

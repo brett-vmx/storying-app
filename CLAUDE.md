@@ -1,13 +1,25 @@
-# storying.app pitch page
+# storying.app
 
-A single-page pitch site for **storying.app**, a planned library of oral Bible stories in
-40 major languages. Audience: potential contributors (graphic designers, language
-coordinators, native-speaker reviewers) and advisors.
+The worker-facing site for **storying.app**. Since 14 December 2026 its main purpose is to share
+the vision for **Biblify** (the listening app at biblify.app) and send people there. Audience:
+potential contributors (graphic designers, language coordinators, native-speaker reviewers),
+advisors, and the missionaries and church planters who will use the stories.
+
+**Pages (14 Dec 2026 redesign, third pass the same day):** Home ("Introducing Biblify" hero with a Group Mode
+screenshot on a gradient card, The Need, The Solution with the Biblify home screen and three features, a closing Open Biblify call to action; the Notes and sources sit in small type in the footer),
+`/features/` (Build your own DBS app: Group Mode, custom steps, story sets as a bulleted list, custom playlists, Commands of Christ, craft a story,
+notes, storyboards, topics, privacy, each tagged Free or Paid; every screenshot links to its screen in Biblify via `SHOT_LINK`), `/pricing/` (Biblify is free! (mostly): one table of free then paid features, credits sold in packs of 10 for $10), `/languages/` ("40 Languages", the map on a light section, Every language, The Process,
+Become a language rep) , `/about/` (VMX Media and e3 Storying, team, tech stack) and `/stories/` (the library, unchanged,
+now just "194 stories" with no Sermon on the Mount callout). The nav's call to action is Open Biblify.
+storying.app may link to Biblify; Biblify never links back. Contact is **hello@biblify.app**, shown as text with a
+Copy button, never a mailto button. The set domains (creationtochrist.app and the rest) are no
+longer promoted here; the plan is to redirect them to Biblify set pages.
 
 ## How this builds
 
-`node build-site.mjs` reads the data and assets and writes **two pages**: the pitch page at
-`dist/index.html` and the story library at `dist/stories/index.html`. There is no bundler,
+`node build-site.mjs` reads the data and assets and writes **six pages**: Home (`dist/index.html`),
+`dist/features/`, `dist/pricing/`, `dist/languages/`, `dist/about/` (all from `PAGES` and `pageHtml()` in `build-site.mjs`) and
+the story library at `dist/stories/index.html`. Real Biblify screenshots live in `assets/biblify/`. There is no bundler,
 no framework. Images are referenced by path (see `ap()` in `build-site.mjs`), not inlined
 as base64: this lets the browser paint text immediately and fetch images afterward, which
 matters a lot for first paint on the throttled mobile connections a Lighthouse/PageSpeed
@@ -58,8 +70,8 @@ To change a section's copy, find its key in `S`. To change its styling, find the
 ## House rules, which the owner cares about
 
 - **No em dashes or en dashes anywhere.** Use commas, colons or full stops.
-- **No mention of MobilizeGO or e3 Partners.** This is deliberately an unbranded project.
-- **No personal names** except the contact address, brett@vmx.media.
+- **No mention of MobilizeGO or e3 Partners.** Since 14 December 2026 the About page does name **VMX Media** (the builder, Technology coordinator) and **e3 Storying** (the storying partner, Storying Specialist) with their logos and links, at Brett's request. Nothing else changes: still no e3 Partners, no MobilizeGO, no national partners.
+- **No personal names** except the contact address, hello@biblify.app. VMX Media and e3 Storying are organizations, named on the About page only.
 - Palette: navy `#1C3144`, teal `#1A9DB8`, lavender `#8681B7`, pink `#B23F72`, sand
   `#D7CEB2`. Lightened tints (`#63CBE0`, `#B0ACD9`, `#E8799F`, `#E6E0CB`) are for **text on
   navy only** — pink on navy is about 1.7:1 and fails contrast. StoryRunners orange is
@@ -73,10 +85,11 @@ Changing one of these usually means changing several. They are cross-checked:
   other 8 are trade languages. The map legend and the "of 40" counts are derived from the
   data, but that 32/8 split is asserted in prose, so check it if the list changes.
 - The ten-country list sums to **441M**
-- **183** stories, 183 x 40 = **7,320** translations. This number is expected to drift as
-  the story and set lists get reviewed with others, and it is deliberately *not* kept in
-  sync with the folder count in `storying-content/stories/` (164 at last check, after
-  merges). Treat the page figure as the public planning number, not a repo invariant.
+- Story and set counts come from the data and files, not typed in: stories = `data/stories.json`
+  (194), sets = `SETS` in `build-site.mjs` (10, Biblify's own list), translations = stories x 40,
+  audio = files in `assets/story-audio`, storyboards = files in `assets/story-boards`. Since 14 Dec
+  2026 they follow Biblify's counts. The per-set story counts in `SETS` are typed and must be
+  updated by hand.
 - Sources for all figures are in the `NOTES` array, rendered as the "Notes and sources"
   section. If you change a figure, check its note.
 

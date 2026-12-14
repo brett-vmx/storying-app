@@ -1,6 +1,9 @@
 import fs from 'fs';
 import { storiesPage } from './build-stories.mjs';
 
+const BIBLIFY = 'https://biblify.app';
+const HELLO = 'hello@biblify.app';
+
 const langs = JSON.parse(fs.readFileSync('data/languages.json', 'utf8'));
 const storyData = JSON.parse(fs.readFileSync('data/stories.json', 'utf8'));
 const storyText = JSON.parse(fs.readFileSync('data/story-text.json', 'utf8'));
@@ -87,29 +90,22 @@ const t10labels = W.top10.map(t => {
    languages find reviewers first. Icon file, set name, domain (empty where none is
    secured yet), and whether the set is live. */
 const SETS = [
-  ['C2CLOGO', 'Creation to Christ', 'creationtochrist.app', true],
-  ['commands-of-christ.webp', 'Commands of Christ', '7commands.app'],
-  ['stories-of-hope.webp', 'Stories of Hope', 'storiesofhope.app'],
-  ['acts.webp', 'Acts', ''],
-  ['old-testament.webp', 'Old Testament Stories', ''],
-  ['sacrifice-stories-2.webp', 'Sacrifice Stories', 'sacrificestories.app'],
-  ['prophet-stories.webp', 'Prophet Stories', 'prophetstories.app'],
-  ['pauls-journeys.webp', "Paul's Journeys", 'paulsjourneys.app'],
-  ['baptism-hammer.webp', 'Baptism Hammer', 'baptismhammer.app'],
-  ['jesus-teaching.webp', 'Teachings of Jesus', ''],
-  ['jesus-parables.webp', 'Parables of Jesus', ''],
-  ['jesus-miracles.webp', 'Miracles of Jesus', 'miraclesofjesus.app'],
+  // [icon file, name, Biblify set id, stories in the set]. Counts are Biblify's own (14 Dec 2026).
+  ['creation-to-christ-world.png', 'Creation to Christ', 'creation-to-christ', 10],
+  ['c2c-full.webp', 'Creation to Revelation', 'creation-to-revelation', 50],
+  ['commands-of-christ.webp', 'Commands of Christ', 'commands-of-christ', 10],
+  ['stories-of-hope.webp', 'Stories of Hope', 'stories-of-hope', 8],
+  ['sacrifice-stories-2.webp', 'Sacrifice Stories', 'sacrifice-stories', 7],
+  ['baptism-hammer.webp', 'Baptism Stories', 'baptism-stories', 9],
+  ['pauls-journeys.webp', "Paul's Journeys", 'pauls-journeys', 25],
+  ['sermon-on-the-mount.webp', 'Sermon on the Mount', 'sermon-on-the-mount', 18],
+  ['7-signs-of-john.webp', '7 Signs of John', 'seven-signs-of-john', 7],
+  ['kingdom-of-god.webp', 'Kingdom of God', 'kingdom-of-god', 11],
 ];
 const SETIC = n => ap(`assets/story-set-icons/${n}`);
-const setTiles = SETS.map(([icon, name, dom, live]) => {
-  const src = icon === 'C2CLOGO' ? C2CLOGO : SETIC(icon);
-  const body = `<img src="${src}" alt="" loading="lazy"><div><div class="sn">${name}</div>`
-    + `<div class="sd${dom ? '' : ' tbd'}">${dom || 'domain to come'}</div></div>`
-    + (live ? '<em class="livetag"><i class="livedot"></i>live</em>' : '');
-  return live
-    ? `<a class="stile settile islive" href="https://www.creationtochrist.app/" target="_blank" rel="noopener">${body}</a>`
-    : `<div class="stile settile">${body}</div>`;
-}).join('\n');
+const setTiles = SETS.map(([icon, name, id, n]) =>
+  `<a class="stile settile" href="${BIBLIFY}/set/${id}" target="_blank" rel="noopener"><img src="${SETIC(icon)}" alt="" loading="lazy"><div><div class="sn">${name}</div><div class="sd">${n} stories</div></div></a>`).join('\n');
+
 
 /* ---------- process ---------- */
 const STEPS = [
@@ -138,15 +134,14 @@ const STACK = [
   ['Authoring and translation', [
     ['anthropic-com-logo', 'Anthropic', 'Story drafts and draft translations'],
     ['chatgpt-com-logo', 'OpenAI', 'Second model for back-translation'],
-    ['claude-ai-logo', 'Claude Code', 'Builds the site in Astro'],
+    ['claude-ai-logo', 'Claude Code', 'Builds Biblify and this site'],
   ]],
   ['Media', [
     ['elevenlabs-io-logo', 'ElevenLabs', 'Generated audio in every language'],
     ['Adobe_Illustrator_icon', 'Illustrator', 'Storyboards as vector art'],
-    ['canva-com-logo', 'Canva', 'Story images'],
   ]],
   ['Platform', [
-    ['cloudflare-com-logo', 'Cloudflare', 'Pages for hosting, R2 for storage'],
+    ['cloudflare-com-logo', 'Cloudflare', 'Hosting and media storage'],
     ['supabase-com-logo', 'Supabase', 'Accounts, saved story sets, auth'],
   ]],
   ['Project management', [
@@ -164,18 +159,15 @@ const NOTES = [
 ];
 const nIndex = Object.fromEntries(NOTES.map(([k], i) => [k, i + 1]));
 const ref = k => `<a class="fnref" id="ref-${k}" href="#fn-${k}" title="${NOTES[nIndex[k] - 1][1].replace(/"/g, '&quot;')}"><sup>${nIndex[k]}</sup></a>`;
-const notesBlock = `<section class="sec paper lt" id="notes">
-  <div class="wrap">
-    <div class="secthead mid">Notes and sources</div>
-    <ol class="fnlist">
-      ${NOTES.map(([k, t]) => `<li id="fn-${k}">${t} <a class="fnback" href="#ref-${k}" aria-label="Back to text">&#8617;</a></li>`).join('\n      ')}
-    </ol>
-  </div>
-</section>`;
+const footNotes = `<div class="wrap fnotes" id="notes">
+  <div class="fnh">Notes and sources</div>
+  <ol class="fnlist">
+    ${NOTES.map(([k, t]) => `<li id="fn-${k}">${t} <a class="fnback" href="#ref-${k}" aria-label="Back to text">&#8617;</a></li>`).join('\n    ')}
+  </ol>
+</div>`;
 
 const NAV = [
-  ['need', 'Need'], ['solution', 'Solution'], ['sets', 'Story Sets'], ['languages', 'Languages'],
-  ['features', 'Features'], ['process', 'Process'], ['team', 'Team'],
+  ['features/', 'Features'], ['pricing/', 'Pricing'], ['languages/', 'Languages'], ['stories/', 'Stories'], ['about/', 'About'],
 ];
 
 const CSS = `
@@ -299,6 +291,7 @@ h3.h3s{font-size:clamp(21px,3vw,28px);font-weight:680;letter-spacing:-.01em;line
 .bigclaim span{display:block;font-weight:700}
 .cl-pink{color:var(--pinkL)}
 .cl-teal{color:var(--tealL)}
+.sub b.cl-pink,.sub b.cl-teal{white-space:nowrap}
 .herosub{font-size:clamp(16px,2vw,18px);line-height:1.6;color:#c2d4de;margin-top:24px}
 .heroshot{position:relative}
 .heroshot img{width:100%;height:auto;display:block;border-radius:16px;
@@ -310,7 +303,7 @@ h3.h3s{font-size:clamp(21px,3vw,28px);font-weight:680;letter-spacing:-.01em;line
 .btn.ghost{border-color:rgba(255,255,255,.32);color:#dbe7ec}.btn.ghost:hover{background:rgba(255,255,255,.09)}
 @media (max-width:860px){.herogrid{grid-template-columns:1fr;gap:30px}
   .bigclaim{max-width:none}
-  .heroshot{order:-1;max-width:330px;margin:0 auto}}
+  .heroshot{order:1;max-width:330px;margin:0 auto}}
 
 /* ---- maps ----
    Both maps sit at full width on desktop. On narrow screens the ten-country map
@@ -701,7 +694,268 @@ footer .fm{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;f
 footer .fm img{width:24px;height:24px;border-radius:5px}
 footer .fm b{font-weight:700}
 footer .fm span{color:var(--tealL)}
+
+/* ---- phone frame: real Biblify screenshots ---- */
+.phone{border-radius:34px;padding:8px;background:#0b141c;border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 22px 60px rgba(0,0,0,.42);width:100%}
+.phone img{display:block;width:100%;height:auto;border-radius:27px;border:0;box-shadow:none}
+.heroshot .phone{max-width:300px;margin:0 auto}
+.lt .phone{box-shadow:0 22px 54px rgba(28,49,68,.28)}
+
+/* ---- available now / on the way ---- */
+.nowsoon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(36px,4.5vw,56px)}
+.ns{border-radius:16px;padding:22px 24px;border:1px solid rgba(255,255,255,.16);background:var(--navy-c)}
+.ns.now{border-color:var(--teal);background:#194957}
+.ns .nsh{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--tealL);margin-bottom:10px}
+.ns.soon .nsh{color:var(--lavL)}
+.ns ul{list-style:none;display:grid;gap:8px}
+.ns li{font-size:15.5px;line-height:1.5;color:#dce8ee;padding-left:22px;position:relative}
+.ns li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.ns.soon li::before{background:transparent;border:2px solid var(--lavL)}
+.ns.wide{margin:clamp(36px,4.5vw,56px) auto 0;max-width:640px}
+@media (max-width:700px){.nowsoon{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- features page ---- */
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;
+  margin-top:clamp(36px,4.5vw,56px)}
+.eqc{background:var(--navy-c);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px 18px;
+  display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.eqc b{font-size:18px;font-weight:700;color:#fff}
+.eqc span{font-size:14.5px;line-height:1.5;color:#c2d4de}
+.eqc.res{background:var(--teal);border-color:var(--teal);justify-content:center}
+.eqc.res span{color:#fff}
+.eqi{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.eqo{align-self:center;font-size:30px;font-weight:700;color:var(--tealL)}
+.i-teal{background:var(--teal)}.i-lav{background:var(--lav)}.i-pink{background:var(--pink)}
+@media (max-width:900px){.eq{grid-template-columns:minmax(0,1fr)}.eqo{justify-self:center;line-height:1}}
+.ftr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ftr.rev{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.ftr.rev .ftxt{order:2}
+.ftxt h3{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:680;margin-bottom:16px}
+.ftxt p{font-size:clamp(16px,2vw,18px);line-height:1.6;margin-bottom:14px}
+.sec:not(.lt) .ftxt p,.sec:not(.lt) .ftxt li{color:#c2d4de}
+.lt .ftxt p,.lt .ftxt li{color:var(--ink-s)}
+.lt .ftxt p b{color:var(--ink)}.sec:not(.lt) .ftxt p b{color:#fff}
+.ticks{list-style:none;display:grid;gap:10px;margin-top:18px}
+.ticks li{position:relative;padding-left:30px;font-size:16px;line-height:1.55}
+.ticks li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border-radius:50%;background:var(--teal)}
+.ticks li::after{content:"";position:absolute;left:7px;top:.4em;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fshot{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.fshot .phone{max-width:290px}
+.fshot.duo .phone{max-width:230px}
+.fshot.duo .phone + .phone{margin-top:48px}
+@media (max-width:860px){
+  .ftr,.ftr.rev{grid-template-columns:minmax(0,1fr)}
+  .ftr.rev .ftxt{order:0}
+  .fshot .phone{max-width:260px}.fshot.duo .phone{max-width:44%}
+}
+.ptable{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:16px}
+.ptable th{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-align:left;color:#137F97;padding:0 0 8px}
+.ptable th:last-child,.ptable td:last-child{text-align:right;white-space:nowrap}
+.ptable td{padding:9px 0;border-top:1px solid rgba(28,49,68,.14);color:var(--ink)}
+.ptable td:last-child{font-weight:700}
+.ptable tr.tot td{font-weight:700;background:rgba(26,157,184,.1);padding-left:10px;padding-right:10px}
+
+/* ---- email shown as text with a copy button, instead of a mailto link ---- */
+.mailrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:26px auto 0}
+.mailaddr{font-size:clamp(18px,2.6vw,24px);font-weight:700;letter-spacing:-.01em;color:#fff;user-select:all;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:10px 18px}
+.mailrow.lt .mailaddr{color:var(--ink);background:#fff;border-color:rgba(28,49,68,.22)}
+.copybtn{font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:12px 18px;
+  background:var(--teal);color:#fff}
+.copybtn:hover{background:#1789A1}
+/* ---- 14 Dec 2026, second pass ---- */
+/* hero: the phone sits on a tilted teal and lavender card so it does not melt into the navy */
+.heroshot{padding:22px 0}
+.heroshot::before{content:"";position:absolute;inset:3% -9% 3% -9%;border-radius:38px;transform:rotate(-5deg);
+  background:linear-gradient(150deg,#1DA7C3 0%,#8681B7 100%);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.heroshot .phone{position:relative;z-index:1;border-color:rgba(255,255,255,.5);background:#0b141c}
+.inl{color:var(--tealL);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lt .inl{color:#137F97}
+.pk{color:#F2A7C2}.lt .pk{color:var(--pink)}
+/* the languages map on a light section */
+.lt .fortymap .land{fill:rgba(28,49,68,.07);stroke:rgba(28,49,68,.22)}
+.lt .d40{fill:rgba(26,157,184,.55);stroke:#137F97}
+.lt .dtrade{fill:rgba(134,129,183,.55);stroke:#6B66A6}
+.lt .half40{fill:rgba(26,157,184,.7)}
+.lt .ringline{stroke:#1C3144}
+.lt .reachring,.lt .leader{stroke:var(--pink)}
+.lt .reachlab{fill:var(--pink)}
+.lt .legend{color:#4E677A}
+/* free / paid eyebrows */
+.fp{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 14px;border-radius:99px;border:1px solid}
+.fp.free{color:var(--tealL);border-color:rgba(99,203,224,.55);background:rgba(26,157,184,.16)}
+.fp.paid{color:#F2A7C2;border-color:rgba(242,167,194,.55);background:rgba(178,63,114,.2)}
+.lt .fp.free{color:#137F97;border-color:rgba(19,127,151,.45);background:rgba(26,157,184,.1)}
+.lt .fp.paid{color:#9B2F5F;border-color:rgba(178,63,114,.45);background:rgba(178,63,114,.08)}
+.kicker .fp{margin-bottom:2px}
+/* storyboard shown whole, not in a phone */
+.fshot.board{display:block}
+.sbframe{background:#fff;border-radius:16px;padding:10px;box-shadow:0 22px 54px rgba(28,49,68,.28)}
+.sbframe img{display:block;width:100%;height:auto;border-radius:9px}
+#features .setgrid,.sec .setgrid{margin-top:clamp(36px,4.5vw,56px)}
+#solution .fc{background:var(--navy-c)}
+#solution .threecard{margin-top:clamp(30px,3.6vw,44px)}
+.smallhelp{margin-top:26px!important;font-size:15px!important}
+.smallhelp b{font-weight:700;color:#fff}
+/* pricing */
+.packrow{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,30px);margin-top:clamp(28px,3.4vw,44px)}
+.pack{background:var(--navy-c);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 34px;text-align:center;min-width:140px}
+.pack b{display:block;font-size:clamp(34px,5vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--tealL)}
+.pack span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#adc2ce;font-weight:700}
+.packeq{font-size:32px;font-weight:700;color:var(--lavL)}
+.freelist{max-width:760px;margin:clamp(28px,3.4vw,40px) auto 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px}
+@media (max-width:700px){.freelist{grid-template-columns:minmax(0,1fr)}}
+.lt .ticks li{color:var(--ink)}
+.ptable.dk th{color:var(--tealL)}
+.ptable.dk td{border-top-color:rgba(255,255,255,.16);color:#eaf1f4}
+.ptable.dk tr.tot td{background:rgba(26,157,184,.28)}
+/* team: partner logos in place of the role icon */
+.tcard .tico.logo{background:none;padding:0;overflow:hidden;border-radius:10px;text-decoration:none}
+.tcard .tico.logo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.tcard .trole{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--tealL);margin-top:3px}
+.tcard .tw{margin-top:9px}
+
+
+/* ---- 14 Dec 2026, third pass ---- */
+/* screenshots are links to the screen they show */
+a.phone,a.sbframe{display:block;text-decoration:none;color:inherit;transition:transform .2s}
+a.phone:hover,a.sbframe:hover{transform:translateY(-4px)}
+a.phone:focus-visible,a.sbframe:focus-visible,a.ctaphone:focus-visible{outline:3px solid var(--tealL);outline-offset:5px}
+/* hero: the teal and lavender card is square to the phone and reads as a wide border */
+.heroshot{padding:clamp(20px,2.6vw,32px);background:linear-gradient(150deg,#1DA7C3 0%,#8681B7 100%);border-radius:46px;
+  box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.heroshot::before{content:none}
+.heroshot .phone{border-color:rgba(255,255,255,.55);box-shadow:0 14px 34px rgba(11,20,28,.4)}
+#hero .bigclaim{font-size:clamp(38px,5.4vw,64px);line-height:1.08}
+#hero .herosub{font-size:clamp(18px,2.2vw,22px);max-width:34em}
+/* the solution: home screen on the left, three features on the right */
+.solgrid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(32px,5.5vw,80px);align-items:center;margin-top:clamp(34px,4.4vw,54px)}
+.solshot .phone{max-width:290px;margin:0 auto}
+.solfeats{display:grid;gap:16px}
+#solution .fc{display:flex;gap:20px;align-items:flex-start;text-align:left;padding:24px 26px}
+#solution .fc .fcico{margin:0;flex:none;width:54px;height:54px}
+#solution .fc h4{font-size:21px}
+#solution .fc p{font-size:15.5px;margin-top:6px}
+.fscta.left{justify-content:flex-start;margin-top:10px}
+@media (max-width:860px){.solgrid{grid-template-columns:minmax(0,1fr)}.solshot .phone{max-width:250px}}
+/* features: story sets as a bulleted list, and the closing call to action */
+.setlinks{margin:18px 0 0 22px;display:grid;gap:7px}
+.setlinks li{font-size:17px;line-height:1.4}
+.setlinks li::marker{color:var(--teal)}
+.setlinks a{font-weight:700;color:#137F97;text-decoration:none}
+.setlinks a:hover{color:var(--navy)}
+.setlinks span{font-size:13.5px;color:#6A8294;margin-left:6px}
+.ctacard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:end;
+  border-radius:30px;background:linear-gradient(135deg,#1A9DB8 0%,#4F86B3 50%,#8681B7 100%);
+  padding:clamp(34px,5vw,64px) clamp(26px,5vw,64px) 0;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.35)}
+.ctacard .ctatxt{align-self:center;padding-bottom:clamp(34px,5vw,64px)}
+.ctacard .kicker{color:#fff;opacity:.9}
+.ctacard h2{text-align:left;margin:0;font-size:clamp(30px,4.4vw,48px);max-width:15ch}
+.ctacard .ctatxt>p{font-size:clamp(17px,2vw,19px);line-height:1.55;color:#f2f8fa;margin-top:16px;max-width:30em}
+.ctabtns.left{justify-content:flex-start}
+.ctacard .ontheway{font-size:14px;color:#e4f0f5;margin-top:24px;line-height:1.55}
+.ctacard .ontheway b{color:#fff}
+.ctaphone{display:block;width:100%;max-width:290px;margin:0 auto;height:clamp(300px,32vw,400px);overflow:hidden;align-self:end}
+.ctaphone .phone{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0;box-shadow:none;padding-bottom:0}
+.ctaphone .phone img{border-bottom-left-radius:0;border-bottom-right-radius:0}
+@media (max-width:860px){.ctacard{grid-template-columns:minmax(0,1fr)}.ctaphone{height:290px;max-width:250px}}
+/* pricing: one table, free first, then credits */
+.ptablebox{max-width:680px;margin:0 auto;background:#fff;border:1px solid rgba(28,49,68,.28);border-radius:16px;padding:6px clamp(16px,3vw,30px) 10px}
+.ptable.big{margin:0;font-size:clamp(16px,2vw,18px)}
+.ptable.big tr.sep td{border-top:2px solid rgba(28,49,68,.35)}
+.ptable.big th{padding:16px 0 12px;font-size:clamp(14px,1.8vw,16px);font-weight:800;letter-spacing:.1em;color:var(--navy);border-bottom:2px solid var(--navy)}
+.ptablebox + .ptablebox{margin-top:clamp(24px,3vw,36px)}
+.ptable.big td{padding:12px 0}
+.ptable.big td:last-child{color:var(--ink)}
+.ptable.big td.fr{color:var(--ink)}
+.ptnote{max-width:680px;margin:clamp(20px,2.6vw,28px) auto 0;font-size:clamp(16px,2vw,18px);line-height:1.6;color:var(--ink-s)}
+.ptable tr.grp td{border-top:0;padding:30px 0 8px;text-align:left!important}
+.ptable tbody tr.grp:first-child td{padding-top:14px}
+.packrow.left{justify-content:flex-start;margin:22px 0 24px}
+.ftxt p.fine{font-size:14px;opacity:.8}
+.ctabtns.left{margin-top:22px}
+/* footer: page links, and the home page's notes in small type */
+.flinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.flinks a{font-size:14px;font-weight:600;text-decoration:none;color:#bcd0dc}
+.flinks a:hover{color:#fff;text-decoration:underline}
+.fnotes{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.fnh{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#8CA5B4;margin-bottom:8px}
+.fnotes .fnlist{max-width:none;margin:0;padding-left:18px}
+.fnotes .fnlist li{font-size:11.5px;line-height:1.6;color:#8CA5B4;margin-bottom:6px}
+.fnotes .fnlist li:target{color:#dbe7ec}
+.fnotes .fnback{color:var(--tealL)}
+#rep .sub{text-align:left;max-width:60ch}
+#rep .sub + .sub{margin-top:18px}
+#rep h2 + .sub{margin-top:28px}
+.repcall{display:flex;align-items:center;gap:18px;max-width:760px;margin:clamp(26px,3.2vw,38px) auto 0;padding:18px 22px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(134,129,183,.34),rgba(26,157,184,.28));border:1px solid rgba(176,172,217,.65);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.rcico{flex:none;width:50px;height:50px;border-radius:14px;background:var(--lav);display:flex;align-items:center;justify-content:center}
+.rctxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.rctxt>b{font-size:clamp(18px,2.4vw,22px);font-weight:700;color:#fff;line-height:1.25}
+.rctxt span{font-size:clamp(15px,1.8vw,17px);color:#e3ecf1;line-height:1.5}
+.rctxt span b{color:#fff}
+.rcbtn{flex:none;background:#fff;color:#4A4580;padding:11px 20px}
+.rcbtn:hover{background:#eeedf7}
+@media (max-width:620px){.repcall{flex-wrap:wrap;padding:18px}.rctxt{flex-basis:calc(100% - 70px)}.rcbtn{width:100%;justify-content:center}}
+/* about: partner logo with its name beside it, role styled like the other roles */
+.orgrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.orgrow .tico{margin-bottom:0;flex:none}
+.orgname{font-size:17px;font-weight:700;line-height:1.2;color:#eaf1f4;text-decoration:none}
+.orgname:hover{text-decoration:underline}
 `;
+
+
+/* What exists today, counted from the files rather than typed, so it cannot drift. */
+const N_STORIES = storyData.stories.length;
+const N_AUDIO = fs.readdirSync('assets/story-audio').filter(f => f.endsWith('.mp3')).length;
+const N_BOARDS = fs.readdirSync('assets/story-boards').filter(f => f.endsWith('.webp')).length;
+const N_SETS = SETS.length;
+const BIB = n => ap(`assets/biblify/${n}.webp`);
+const STORY_LINK = `${BIBLIFY}/story/the-samaritan-woman`;
+const SHOT_LINK = { 'group-mode': STORY_LINK, 'home-sets': `${BIBLIFY}/`, 'custom-steps': `${BIBLIFY}/create/questions`, 'persecution': `${BIBLIFY}/library`,
+  'commands': `${BIBLIFY}/set/commands-of-christ`, 'create-story': `${BIBLIFY}/create/story`, 'notes': STORY_LINK, 'topics': `${BIBLIFY}/search`,
+  'privacy': `${BIBLIFY}/settings/security`, 'create-tab': `${BIBLIFY}/create` };
+/* every screenshot opens the screen it shows, in Biblify */
+const phone = (n, alt, lazy = true) => `<a class="phone" href="${SHOT_LINK[n]}" target="_blank" rel="noopener" aria-label="Open this screen in Biblify"><img src="${BIB(n)}" alt="${alt}" width="640" height="1385"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}></a>`;
+const mailrow = (cls = '') => `<div class="mailrow ${cls}"><span class="mailaddr">${HELLO}</span><button type="button" class="copybtn" data-copy="${HELLO}">Copy address</button></div>`;
+
+
+const board = ap('assets/story-boards/the-samaritan-woman.webp');
+const ticks = a => `<ul class="ticks">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
+const setLinks = `<ul class="setlinks">${SETS.map(([, name, id]) => `<li><a href="${BIBLIFY}/set/${id}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`;
+const FEATS = [
+  { id: 'group-mode', fp: 'Free', title: 'Group Mode (DBS)',
+    body: `<p>Group Mode turns Biblify into an audio-based DBS app following the &ldquo;Three Thirds&rdquo; meeting format of Look Back, Look Up, Look Ahead.</p>`,
+    shot: phone('group-mode', 'Biblify in Group Mode, showing step 11 of 15 and a discussion question') },
+  { id: 'custom-steps', fp: 'Paid', title: 'Custom Group Mode Steps',
+    body: `<p>Create your own Group Mode steps, then share them with your group or network.</p>${ticks(['Reorder the steps', 'Rename a step', 'Change the wording'])}`,
+    shot: phone('custom-steps', 'The Biblify editor for new Group Mode steps, with Worship, Highs and Lows and Accountability under Look Back') },
+  { id: 'story-sets', fp: 'Free', title: 'Story sets',
+    body: `<p>${N_SETS} story sets to start with. Each one opens in Biblify as a playlist you can play straight through, from the first story to the last.</p>${setLinks}`,
+    shot: phone('home-sets', 'The Biblify home screen, showing ten featured story sets') },
+  { id: 'playlists', fp: 'Free', title: 'Custom Playlists',
+    body: `<p>Create custom shareable playlists for</p>${ticks(['a discipleship path', 'leadership development', 'evangelism', 'Commands of Christ', 'your kids'])}`,
+    shot: phone('persecution', 'A Biblify playlist called Persecution, with The Gold Statue, The Apostles Persecuted, Stephen is Martyred, Growth and Persecution, and Paul and Silas Escape from Prison') },
+  { id: 'commands', fp: 'Free', title: 'Commands of Christ',
+    body: `<p>Stories opened from the Commands of Christ playlist include a command verse before the story. You can also create new stories with a command attached to them.</p>`,
+    shot: phone('commands', 'A story opened from the Commands of Christ playlist, showing the command Go and Tell and its verse, Mark 16:15, before the story of the Samaritan woman') },
+  { id: 'create', fp: 'Paid', title: 'Craft a new story',
+    body: `<p>Biblify can craft a new story from any Bible passage that you choose (e.g. Paul in Malta from Acts 28:1-10). You can edit the crafted text. Once you are happy with it, Biblify will add audio and create a story image.</p>`,
+    shot: phone('create-story', 'The Biblify screen for crafting a new story from Luke 15:1-7, with a Craft the story button') },
+  { id: 'notes', fp: 'Free', title: 'Notes',
+    body: `<p>Write notes or record an audio note to keep track of what you are learning about God and man, how you will apply what you are learning, and who you will tell the story to.</p>`,
+    shot: phone('notes', 'A Biblify note being written in answer to the group question about what the story teaches about God or Jesus') },
+  { id: 'storyboards', fp: 'Free', title: 'Storyboards', cls: 'board',
+    body: `<p>Storyboards help you internalize the scenes of a story to help you remember and retell the story. You can also print them out to keep your audience focused.</p>`,
+    shot: `<a class="sbframe" href="${STORY_LINK}" target="_blank" rel="noopener" aria-label="Open this story and its storyboard in Biblify"><img src="${board}" alt="A fifteen-panel storyboard of the story of the Samaritan woman at the well, drawn with stick figures and no words" width="1535" height="1024" loading="lazy"></a>` },
+  { id: 'topics', fp: 'Free', title: 'Topics',
+    body: `<p>Stories are tagged by topic so that you can do topical studies on</p>${ticks(['money', 'exorcisms', 'humility', 'leadership', 'spiritual warfare', 'persecution', 'suffering and grief', '...and many more!'])}`,
+    shot: phone('topics', 'The Biblify search screen, with story types such as Parables, Teachings, Miracles and Healings') },
+  { id: 'privacy', fp: 'Free', title: 'Privacy and Security',
+    body: `<p>Users in sensitive contexts:</p>${ticks(['Anonymous accounts', 'Incognito mode', 'Turn off analytics', 'Clear history', 'Clear story progress', 'Delete all notes'])}`,
+    shot: phone('privacy', 'The Biblify Privacy and Security settings, with switches for Incognito and Analytics') },
+];
 
 const S = {
   hero: `
@@ -710,16 +964,14 @@ const S = {
     <div class="tmap" aria-hidden="true"><svg viewBox="0 0 ${W.w} ${W.h}"><path d="${W.world}"/></svg></div>
     <div class="wrap herogrid">
       <div class="herotext">
-        <h1 class="bigclaim">The Bible is in every major language in the world.
-          <span class="cl-pink">739 million people still cannot read it.</span>
-          <span class="cl-teal">5.7 billion people would prefer not to.${ref('need')}</span></h1>
-        <p class="herosub">Storying.app will be an audio-based, mobile-first library of oral Bible stories and story sets in 40 major languages for <span class="cl-pink"><b>illiterate</b></span> and <span class="cl-teal"><b>oral-preference</b></span> learners.</p>
+        <h1 class="bigclaim">Introducing Biblify</h1>
+        <p class="herosub">Biblify is an audio-based, customizable DBS app of oral Bible stories for illiterate and oral-preference learners.</p>
         <div class="herobtns">
-          <a class="btn primary" href="#contact">Get involved</a>
-          <a class="btn ghost" href="stories/">See the Stories</a>
+          <a class="btn primary" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a>
+          <a class="btn ghost" href="features/">Features</a>
         </div>
       </div>
-      <div class="heroshot"><img src="${HERO}" alt="A story from the storying.app library, with audio to listen to" width="900" height="1165" fetchpriority="high"></div>
+      <div class="heroshot">${phone('group-mode', 'Biblify playing the story of Creation in Group Mode, with a discussion question on screen', false)}</div>
     </div>
   </div>
 </section>`,
@@ -728,10 +980,10 @@ const S = {
 <section class="sec white lt" id="need">
   <div class="wrap">
     <h2>The Need</h2>
-    <p class="sub">Even though the Bible has been translated into hundreds of languages, hundreds of millions of people still cannot read it.</p>
+    <p class="sub">Even though the Bible has been translated into hundreds of languages, <b class="cl-pink">739 million</b> people still cannot read it, and <b class="cl-teal">5.7 billion</b> would prefer not to.${ref('need')}</p>
     <p class="sub" style="margin-top:28px"><b>More than half of the world's illiterate adults live in the 10 countries below.</b>
       <span class="cl-pink">8 are in the 10/40 Window.${ref('ten')}</span>
-      <span class="cl-teal">9 will be covered by storying.app.</span></p>
+      <span class="cl-teal">9 will be covered by Biblify.</span></p>
     <svg class="mapsvg t10map" viewBox="0 0 ${W.w} ${W.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map highlighting the ten countries with the most illiterate adults">
       <path class="land" d="${W.world}"/>${t10shapes}<g class="t10labels">${t10labels}</g></svg>
     <ol class="t10list">${W.top10.map(t => `<li><span class="tn">${t.name}</span><span class="tv">${t.m}M</span></li>`).join('')}
@@ -743,34 +995,18 @@ const S = {
 <section class="sec" id="solution">
   <div class="wrap">
     <h2>The Solution</h2>
-    <p class="sub">A library of Bible stories crafted specifically for illiterate and oral-preference learners in 40 major languages and organized by story sets.</p>
-    <div class="bignums">
-      <div class="bignum b-teal"><div class="bnico">${ic('globe', 23, '#fff')}</div><div><div class="bn">12</div><div class="bl">story sets</div></div></div>
-      <div class="bignum b-lav"><div class="bnico">${ic('book-open', 23, '#fff')}</div><div><div class="bn">183</div><div class="bl">stories</div></div></div>
-      <div class="bignum b-pink"><div class="bnico">${ic('languages', 23, '#fff')}</div><div><div class="bn">40</div><div class="bl">languages</div></div></div>
-    </div>
-  </div>
-</section>`,
-
-  sets: `
-<section class="sec paper lt" id="sets">
-  <div class="wrap">
-    <h2>Story Sets</h2>
-    <p class="sub">Each of the 12 story sets becomes its own simple, curated website.</p>
-    <div class="setgrid">${setTiles}</div>
-    <div class="c2cband">
-      <div class="c2ctext">
-        <img src="${C2CLOGO}" class="c2clogo" alt="" loading="lazy">
-        <div class="kicker"><i class="livedot"></i>Live now</div>
-        <h3 class="c2ctitle">Creation to Christ</h3>
-        <p class="sub">A mobile-first web app of 13 simple, audio-based stories from Creation to Christ, with storyboards.</p>
-        <a class="btn primary" href="https://creationtochrist.app" target="_blank" rel="noopener">Visit creationtochrist.app</a>
+    <p class="sub"><b>Biblify</b> is a customizable Discovery Bible Study (DBS) app of over 150 audio-based Bible stories, crafted for illiterate and oral-preference learners.</p>
+    <div class="solgrid">
+      <div class="solshot">${phone('home-sets', 'The Biblify home screen, showing the featured story sets')}</div>
+      <div class="solfeats">
+        <div class="fc"><div class="fcico i-teal">${ic('headphones', 26, '#fff')}</div><div><h4>Listen</h4>
+          <p>Pick a story set, press play, and listen. Every story is a minute or two, told the way it would be told around a fire.</p></div></div>
+        <div class="fc"><div class="fcico i-lav">${ic('users', 26, '#fff')}</div><div><h4>Lead a group</h4>
+          <p>Group Mode follows each story with discussion questions, one at a time, in the Look Back, Look Up, Look Ahead pattern of a Discovery Bible Study.</p></div></div>
+        <div class="fc"><div class="fcico i-pink">${ic('pencil-line', 26, '#fff')}</div><div><h4>Make your own</h4>
+          <p>Write your own stories, group steps and playlists, and share them with a link. That is a Discovery Bible Study app built for your people.</p></div></div>
+        <div class="fscta left"><a class="btn primary" href="features/">${ic('layout-grid', 18, '#fff', 2.2)} See every feature</a></div>
       </div>
-      <a class="browser" href="https://www.creationtochrist.app/" target="_blank" rel="noopener"
-         aria-label="Open creationtochrist.app, the one story set that is already live">
-        <div class="bbar"><i></i><i></i><i></i><span>creationtochrist.app</span></div>
-        <img src="${DESK}" alt="The Creation to Christ website, already live" loading="lazy">
-      </a>
     </div>
   </div>
 </section>`,
@@ -778,28 +1014,43 @@ const S = {
   langs: `
 <section class="sec" id="languages">
   <div class="wrap">
-    <h2>40 languages</h2>
-    <p class="sub">${w40} major 10/40 Window languages.</p>
-    <p class="sub">8 massive trade languages.</p>
-    <div class="bigstat left"><div class="v">${fmt(totalNative)}</div><div class="k">native speakers</div></div>
-    <div class="lgrid">${gridCells}</div>
+    <h2>40 Languages</h2>
+    <p class="sub">Biblify will be translated into 40 languages - ${w40} major 10/40 Window languages and ${40 - w40} massive trade languages covering ${fmtWord(totalNative)} people.</p>
+    <div class="repcall">
+      <div class="rcico">${ic('users', 24, '#fff')}</div>
+      <div class="rctxt"><b>Want to be a language rep?</b><span>Email <b>${HELLO}</b> or read more below.</span></div>
+      <a class="btn rcbtn" href="#rep">Read more</a>
+    </div>
+    <div class="lgrid" style="margin-top:clamp(34px,4vw,50px)">${gridCells}</div>
     <div class="legend">
       <span><i style="background:#63CBE0"></i><b>${w40} of 40</b> are 10/40 Window languages</span>
       <span style="color:#F2A7C2"><b style="color:#F2A7C2">French</b> reaches Francophone Africa. <b style="color:#F2A7C2">Korean</b> is spoken in North Korea.</span>
       <span>Silhouette shows the country with the most native speakers</span>
     </div>
-    <h3 class="h3s" style="margin-top:clamp(100px,12vw,150px)">Storying.app's 40 languages on a map</h3>
+  </div>
+</section>`,
+
+  map: `
+<section class="sec paper lt" id="map">
+  <div class="wrap">
+    <h3 class="h3s" style="margin-top:0">Biblify's 40 languages on a map</h3>
     <p class="sub">Concentrated where literacy is lowest and unreached population is highest.</p>
     <svg class="mapsvg fortymap" viewBox="0 0 ${W.w} ${W.h}" preserveAspectRatio="xMidYMid meet" style="margin-top:22px" role="img" aria-label="World map showing the 40 languages sized by native speakers">
       <path class="land" d="${W.world}"/>${reach}${dots}</svg>
-    <div class="legend" style="margin-bottom:clamp(38px,4.5vw,58px)">
+    <div class="legend">
       <span><i style="background:rgba(26,157,184,.7);border:1px solid #63CBE0"></i>10/40 Window language</span>
       <span><i style="background:rgba(134,129,183,.6);border:1px solid #B0ACD9"></i>Trade language</span>
       <span><i style="background:linear-gradient(90deg,#1A9DB8 50%,#B23F72 50%)"></i>Split circle: reaches far beyond its home country</span>
       <span>Circle area scaled to native speakers</span>
-      <span class="ringnote" style="list-style:none">Dashed rings: <b style="color:#F2A7C2">French</b> reaches Francophone Africa, <b style="color:#F2A7C2">Korean</b> is spoken in North Korea</span>
+      <span class="ringnote" style="list-style:none">Dashed rings: <b class="pk">French</b> reaches Francophone Africa, <b class="pk">Korean</b> is spoken in North Korea</span>
     </div>
-    <h3 class="h3s" style="margin-top:clamp(100px,12vw,150px)">Not 40 languages. Every language.</h3>
+  </div>
+</section>`,
+
+  every: `
+<section class="sec" id="every">
+  <div class="wrap">
+    <h3 class="h3s" style="margin-top:0">Not 40 languages. Every language.</h3>
     <p class="sub">A bilingual speaker of one of our 40 languages can easily take our pre-crafted stories and translate them into their minority language. This is far easier than crafting a new story directly from the Bible in that minority language.</p>
     <div class="flow">
       <div class="fnode"><div class="sk">Source</div><div class="st">Scripture</div></div>
@@ -826,106 +1077,8 @@ const S = {
   </div>
 </section>`,
 
-  find: `
-<section class="sec paper lt" id="features">
-  <div class="wrap">
-    <h2>Features</h2>
-    <h3 class="h3s" style="margin-top:clamp(38px,4.5vw,58px)">Search, Filter and View</h3>
-    <p class="sub">Easily navigate over 7,000 stories.</p>
-    <div class="fsgrid">
-      <div class="fscol">
-        <h4 class="fsh">Search</h4>
-        <p class="fsdesc">Search for any word in any story in any language.</p>
-        <div class="sbar">${ic('search', 17, '#2E8FA8', 2.2)}<span>money</span></div>
-        <div class="srule"></div>
-        <div class="reslist">
-          <div class="res"><img src="${IMG.zac}" alt="" loading="lazy"><div><b>Zacchaeus</b><div class="rs">&ldquo;I will give half my <mark>money</mark> to the poor&rdquo;</div></div></div>
-          <div class="res"><img src="${IMG.blind}" alt="" loading="lazy"><div><b>The Rich Young Ruler</b><div class="rs">&ldquo;Sell everything and give the <mark>money</mark> away&rdquo;</div></div></div>
-          <div class="res"><img src="${IMG.feed}" alt="" loading="lazy"><div><b>The Widow's Offering</b><div class="rs">&ldquo;She gave all the <mark>money</mark> she had&rdquo;</div></div></div>
-          <div class="res"><img src="${IMG.res}" alt="" loading="lazy"><div><b>The Rich Fool</b><div class="rs">Theme: <mark>money</mark> and greed</div></div></div>
-          <div class="res"><img src="${IMG.creation}" alt="" loading="lazy"><div><b>Treasure in Heaven</b><div class="rs">&ldquo;Do not store up <mark>money</mark> for yourselves on earth&rdquo;</div></div></div>
-        </div>
-      </div>
-      <div class="fsstack">
-        <div class="fscol">
-          <h4 class="fsh">Filter</h4>
-          <p class="fsdesc">Drill down quickly to find the stories you need.</p>
-          <div class="fcard fcrow">
-            <div class="fbtn">${ic('playing-cards-fan', 15, '#1C3144', 2.2)} Story Sets</div>
-            <div class="fbtn">${ic('tag', 15, '#1C3144', 2.2)} Tags <b>2</b></div>
-            <div class="fbtn">${ic('languages', 15, '#1C3144', 2.2)} Languages</div>
-          </div>
-        </div>
-        <div class="fscol">
-          <h4 class="fsh">View</h4>
-          <p class="fsdesc">View by book of the Bible, a list, or a grid.</p>
-          <div class="fcard fcrow">
-            <div class="vseg">
-              <span class="on">${ic('book-open', 15, '#fff', 2.2)} Books</span>
-              <span>${ic('list', 15, '#5E727C', 2.2)} List</span>
-              <span>${ic('layout-grid', 15, '#5E727C', 2.2)} Grid</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="fscta"><a class="btn primary" href="stories/">${ic('book-open', 18, '#fff', 2.2)} Browse the story library</a></div>
-    <h3 class="h3s" style="margin-top:clamp(56px,7vw,90px)">Playlists</h3>
-    <p class="sub">Build and customize your own story sets.</p>
-    <div class="plwrap">
-      <div class="pl">
-        <div class="plhead">
-          <div class="plheadleft">
-            <div class="pln">Money and the Kingdom</div>
-            <div class="plactions">
-              <div class="picon" tabindex="0" data-tip="Custom link anyone can access">${ic('share-2', 15)}</div>
-              <div class="picon" tabindex="0" data-tip="Offline bundle of just your set">${ic('download', 15)}</div>
-              <div class="picon" tabindex="0" data-tip="Copy a set and change it">${COPYICON(15)}</div>
-            </div>
-          </div>
-          <div class="plm">Nepali &middot; 5 stories</div>
-        </div>
-        <div class="plrow"><span class="h">&#8801;</span><img src="${IMG.blind}" alt="" loading="lazy"><span class="t">The Rich Young Ruler</span><span class="m">1:45</span></div>
-        <div class="plrow"><span class="h">&#8801;</span><img src="${IMG.zac}" alt="" loading="lazy"><span class="t">Zacchaeus</span><span class="m">1:30</span></div>
-        <div class="plrow"><span class="h">&#8801;</span><img src="${IMG.feed}" alt="" loading="lazy"><span class="t">The Widow's Offering</span><span class="m">1:12</span></div>
-        <div class="plrow"><span class="h">&#8801;</span><img src="${IMG.res}" alt="" loading="lazy"><span class="t">The Rich Fool</span><span class="m">1:38</span></div>
-        <div class="plrow"><span class="h">&#8801;</span><img src="${IMG.creation}" alt="" loading="lazy"><span class="t">Treasure in Heaven</span><span class="m">1:20</span></div>
-        <div class="plrow add"><span class="h">+</span><span></span><span class="t">Add another story</span><span class="m"></span></div>
-      </div>
-    </div>
-    <h3 class="h3s" style="margin-top:clamp(56px,7vw,90px)">Storyboards</h3>
-    <p class="sub">Drawn once. Used by all 40 languages.</p>
-    <div class="navypanel">
-    <div class="sbgrid">
-      <div class="sbimg"><img src="${SBOARD}" alt="Jesus Calms the Storm storyboard" loading="lazy"></div>
-      <div>
-        <p class="ptext sbwhyhead">Benefits of storyboards</p>
-        <div class="why"><div class="ico">${ic('zap', 17, '#75D4E6')}</div>
-          <div><div class="wt">Storytellers internalize faster</div><div class="wd">Pictures hold the sequence so the teller does not have to memorize words</div></div></div>
-        <div class="why"><div class="ico">${ic('user-check', 17, '#75D4E6')}</div>
-          <div><div class="wt">Listeners stay on track</div><div class="wd">Everyone can see where the story is, and where it is going</div></div></div>
-        <div class="why"><div class="ico">${ic('globe', 17, '#75D4E6')}</div>
-          <div><div class="wt">No words, so no language</div><div class="wd">One drawing serves every language in the library, in print and on screen</div></div></div>
-        <div class="why" style="margin-bottom:0"><div class="ico">${ic('palette', 17, '#75D4E6')}</div>
-          <div><div class="wt">They are interesting</div><div class="wd">People stop and look. That is the whole job of a first impression</div></div></div>
-      </div>
-    </div>
-    </div>
-    <h3 class="h3s" style="margin-top:clamp(56px,7vw,90px)">Built to be shared freely</h3>
-    <p class="sub">A measure of success is how far this travels without us knowing about it.</p>
-    <div class="threecard">
-      <div class="fc"><div class="fcico i-teal">${ic('lock', 26, '#fff')}</div><h4>Open license</h4>
-        <p>Anyone may copy it, host it, translate it onward, or build it into their own app. No permission needed, no waiting on us.</p></div>
-      <div class="fc"><div class="fcico i-lav">${ic('wifi-off', 26, '#fff')}</div><h4>Works offline</h4>
-        <p>Install a story set to a phone home screen and it keeps working with no signal, in a village, in a country that throttles the internet.</p></div>
-      <div class="fc"><div class="fcico i-pink">${ic('hard-drive', 26, '#fff')}</div><h4>Travels on a memory card</h4>
-        <p>Every set in every language is also a downloadable bundle. Hand it over on a card, copy it phone to phone, put it on a village hard drive.</p></div>
-    </div>
-  </div>
-</section>`,
-
   process: `
-<section class="sec" id="process">
+<section class="sec deep" id="process">
   <div class="wrap">
     <h2>The Process</h2>
     <p class="sub">From start to finish.</p>
@@ -950,8 +1103,8 @@ const S = {
   stack: `
 <section class="sec paper lt">
   <div class="wrap">
-    <h3 class="h3s" style="margin-top:0">The Tech Stack</h3>
-    <p class="sub">World-class tools for a world-changing project.</p>
+    <h2>The Tech Stack</h2>
+    <p class="sub">We use the following world-class tools for this world-changing project.</p>
     <div class="stack">
       <div class="scol"><div class="scolh">${STACK[0][0]}</div>
         ${STACK[0][1].map(([f, n, d]) => `<div class="stile"><img src="${L(f)}" alt="" loading="lazy"><div><div class="sn">${n}</div><div class="sd">${d}</div></div></div>`).join('')}
@@ -965,7 +1118,6 @@ const S = {
         ${STACK[3][1].map(([f, n, d]) => `<div class="stile"><img src="${L(f)}" alt="" loading="lazy"><div><div class="sn">${n}</div><div class="sd">${d}</div></div></div>`).join('')}
       </div>
     </div>
-    <p class="ptext stacknote"><b>Version tracking:</b> every story text and audio file carries a content hash, so the system always knows which translations and recordings have gone stale and need redoing. Nothing is tracked by hand.</p>
   </div>
 </section>`,
 
@@ -973,11 +1125,11 @@ const S = {
 <section class="sec" id="team">
   <div class="wrap">
     <h2>The Team</h2>
-    <p class="sub">Two roles are filled. <span class="cl-teal" style="display:inline">Three are needed.</span></p>
+    <p class="sub">Biblify is being built by <a class="inl" href="https://vmx.media" target="_blank" rel="noopener">VMX Media</a> in partnership with <a class="inl" href="https://e3storying.com" target="_blank" rel="noopener">e3 Storying</a>.</p>
     <div class="teamgrid">
-      <div class="tcard"><div class="tico">${ic('search', 20)}</div><div class="tr">Technology coordinator</div>
+      <div class="tcard"><div class="orgrow"><a class="tico logo" href="https://vmx.media" target="_blank" rel="noopener" aria-label="VMX Media"><img src="${L('vmx-media-logo')}" alt="" loading="lazy"></a><a class="orgname" href="https://vmx.media" target="_blank" rel="noopener">VMX Media</a></div><div class="tr">Technology coordinator</div>
         <div class="tw">Content pipeline, build, hosting and version tracking.</div><span class="tag t-have">filled</span></div>
-      <div class="tcard"><div class="tico">${ic('clipboard-check', 20)}</div><div class="tr">Storying Specialist</div>
+      <div class="tcard"><div class="orgrow"><a class="tico logo" href="https://e3storying.com" target="_blank" rel="noopener" aria-label="e3 Storying"><img src="${L('e3-storying-logo')}" alt="" loading="lazy"></a><a class="orgname" href="https://e3storying.com" target="_blank" rel="noopener">e3 Storying</a></div><div class="tr">Storying Specialist</div>
         <div class="tw">Crafting, review, and theology.</div><span class="tag t-have">filled</span></div>
       <div class="tcard needed"><div class="tico">${ic('palette', 20)}</div><div class="tr">Graphic designer</div>
         <div class="tw">Vector storyboards and a reusable symbol library. Drawn once, used by all forty languages.</div><span class="tag t-need">needed</span></div>
@@ -997,32 +1149,169 @@ const S = {
   </div>
 </section>`,
 
-  contact: `
-<section class="sec" id="contact">
+  features: `
+<section class="sec" id="features">
   <div class="wrap">
-    <h2>Wanna help? Let's talk.</h2>
-    <p>Whether you want to draw, coordinate a language, review stories in your own tongue, advise the plan, or reuse the content in your own work, there is a place for you here.</p>
-    <div class="ctabtns">
-      <a class="btn solid" href="mailto:brett@vmx.media?subject=storying.app">${ic('mail', 18, '#12657A')} brett@vmx.media</a>
-      <a class="btn line" href="https://creationtochrist.app" target="_blank" rel="noopener">${ic('globe', 18, '#fff')} See it working</a>
+    <div class="kicker" style="text-align:center">Features</div>
+    <h2>Build your own DBS app</h2>
+    <p class="sub">With custom stories, custom DBS steps, and custom playlists, you can easily create your own custom shareable DBS app with Biblify.</p>
+    <div class="eq">
+      <div class="eqc"><div class="eqi i-teal">${ic('book-open', 22, '#fff')}</div><b>Stories</b><span>Use the library, or craft your own from any Bible passage.</span></div>
+      <div class="eqo" aria-hidden="true">+</div>
+      <div class="eqc"><div class="eqi i-lav">${ic('users', 22, '#fff')}</div><b>Group steps</b><span>Keep the built-in questions, or write the ones your group uses.</span></div>
+      <div class="eqo" aria-hidden="true">+</div>
+      <div class="eqc"><div class="eqi i-pink">${ic('list', 22, '#fff')}</div><b>Playlists</b><span>Put them in order and share them with one link.</span></div>
+      <div class="eqo" aria-hidden="true">=</div>
+      <div class="eqc res"><b>Your own DBS app</b></div>
     </div>
   </div>
 </section>
-${notesBlock}
-<footer>
-  <div class="wrap fbar">
-    <div class="fm"><img src="${LOGOSQ}" alt="" loading="lazy"><b>storying<span>.app</span></b></div>
-    <div>An audio-based, mobile-first library of oral Bible stories in 40+ languages.</div>
-    <div><a href="mailto:brett@vmx.media">brett@vmx.media</a></div>
+
+${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id="${f.id}">
+  <div class="wrap ftr${i % 2 === 1 ? ' rev' : ''}">
+    <div class="ftxt">
+      <div class="kicker"><span class="fp ${f.fp.toLowerCase()}">${f.fp}</span></div>
+      <h3>${f.title}</h3>
+      ${f.body}
+    </div>
+    <div class="fshot${f.cls ? ' ' + f.cls : ''}">${f.shot}</div>
   </div>
-</footer>`,
+  ${f.after || ''}
+</section>`).join('\n\n')}
+
+<section class="sec" id="also">
+  <div class="wrap">
+    <div class="ctacard">
+      <div class="ctatxt">
+        <div class="kicker">Try it yourself</div>
+        <h2>Open Biblify and build your own DBS app</h2>
+        <p>Listening is free. There is nothing to install and no account to make.</p>
+        <div class="ctabtns left">
+          <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
+          <a class="btn line" href="../pricing/">See pricing</a>
+        </div>
+        <p class="ontheway"><b>On the way:</b> every story in all 40 languages, listening offline, and apps for iPhone and Android.</p>
+      </div>
+      <a class="ctaphone" href="${BIBLIFY}" target="_blank" rel="noopener" aria-label="Open Biblify"><div class="phone"><img src="${BIB('group-mode')}" alt="" width="640" height="1385" loading="lazy"></div></a>
+    </div>
+  </div>
+</section>`,
+
+  pricing: `
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="kicker" style="text-align:center">Pricing</div>
+    <h2>Biblify is free! (mostly)</h2>
+    <p class="sub">Biblify is free for most users. The only things that cost money are crafting a new story, generating audio, or generating a story image.</p>
+  </div>
+</section>
+
+<section class="sec paper lt" id="table">
+  <div class="wrap">
+    <div class="ptablebox">
+    <table class="ptable big">
+      <thead><tr><th>Free features</th><th>Cost</th></tr></thead>
+      <tbody>
+        ${['Listen to any story', 'Group Mode', 'Create a custom playlist', 'Share a custom playlist', 'Notes', 'Import custom Group Mode steps'].map(t => `<tr><td>${t}</td><td class="fr">Free</td></tr>`).join('\n        ')}
+      </tbody>
+    </table>
+    </div>
+    <div class="ptablebox">
+    <table class="ptable big">
+      <thead><tr><th>Paid features</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Craft a new story</td><td>1 credit</td></tr>
+        <tr><td>Generate new story image</td><td>2 credits</td></tr>
+        <tr><td>Generate new story audio</td><td>3 credits</td></tr>
+        <tr><td>Create new Group Mode steps</td><td>3 credits</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="ptnote">For example, creating a new story is 6 credits or $6 - 1 for the crafted story text, 3 for generating the audio, and 2 for the story image.</p>
+  </div>
+</section>
+
+<section class="sec" id="credits">
+  <div class="wrap ftr rev">
+    <div class="ftxt">
+      <div class="kicker">Credits</div>
+      <h3>Credits are sold in packs of 10 for $10 per pack</h3>
+      <div class="packrow left">
+        <div class="pack"><b>10</b><span>credits</span></div>
+        <div class="packeq" aria-hidden="true">=</div>
+        <div class="pack"><b>$10</b><span>per pack</span></div>
+      </div>
+      <div class="ctabtns left"><a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a></div>
+    </div>
+    <div class="fshot">${phone('create-tab', 'The Biblify Create tab, listing New playlist, New story, New Commands story and New Group Mode steps with their prices')}</div>
+  </div>
+</section>`,
+
+  rep: `
+<section class="sec paper lt" id="rep">
+  <div class="wrap">
+    <h2>Become a language rep</h2>
+    <p class="sub">Get Biblify into your language sooner by becoming a language rep! We need native speakers to verify the story text translations and app text for every language.</p>
+    <p class="sub">If that could be you, send an email to <b>${HELLO}</b> and include your background in ministry and any experience you want to include with storying, evangelism, discipleship.</p>
+    ${mailrow('lt')}
+  </div>
+</section>`,
+
+  contact: `
+<section class="sec" id="contact">
+  <div class="wrap">
+    <h2>Listen to a story now</h2>
+    <p>Open Biblify in your browser and press play. There is nothing to install and no account to make.</p>
+    <div class="ctabtns">
+      <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
+      <a class="btn line" href="features/">${ic('layout-grid', 18, '#fff')} Features</a>
+    </div>
+    <p class="smallhelp">Want to help? Email <b>${HELLO}</b></p>
+  </div>
+</section>`,
+
+  contactAbout: `
+<section class="sec" id="contact">
+  <div class="wrap">
+    <h2>Wanna help? Let's talk.</h2>
+    <p>Whether you want to draw, coordinate a language, review stories in your own tongue, advise the plan, or use the content in your own work, there is a place for you here.</p>
+    ${mailrow()}
+    <div class="ctabtns">
+      <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
+      <a class="btn line" href="languages/#rep">${ic('languages', 18, '#fff')} Be a language rep</a>
+    </div>
+  </div>
+</section>`,
 };
 
 const OG_URL = 'https://storying.app/';
-const DESC = 'An audio-based, mobile-first library of oral Bible stories and story sets in 40 major languages for illiterate and oral-preference learners.';
 const GA_ID = 'G-QVHW91KSL2';
 
-const html = `<!DOCTYPE html>
+/* Every page shares one head, header, footer and script. depth is how many folders down the
+   page lives (0 for the home page), so asset and page links can be made relative. */
+const PAGES = {
+  home: { file: 'index.html', path: '', title: 'storying.app &middot; Oral Bible stories in 40 languages',
+    desc: 'Biblify is an audio-based, mobile-first app of oral Bible stories for illiterate and oral-preference learners, free to listen to today and coming in 40 major languages.',
+    body: () => [S.hero, S.where, S.solution, S.contact].join('\n'), notes: true, hero: true },
+  features: { file: 'features/index.html', path: 'features/', title: 'Features &middot; Build your own DBS app &middot; storying.app',
+    desc: 'Group Mode, custom group steps, shareable playlists and your own stories: what Biblify does.',
+    body: () => S.features },
+  pricing: { file: 'pricing/index.html', path: 'pricing/', title: 'Pricing &middot; Biblify credits &middot; storying.app',
+    desc: 'Listening to Biblify is free. Credits, sold in packs of 10 for $10, pay for new stories, audio, images and translations.',
+    body: () => S.pricing },
+  languages: { file: 'languages/index.html', path: 'languages/', title: 'Languages &middot; 40 major languages &middot; storying.app',
+    desc: 'The 40 major languages of Biblify, how a story reaches each one, and how to be a language rep.',
+    body: () => [S.langs, S.map, S.every, S.process, S.rep].join('\n') },
+  about: { file: 'about/index.html', path: 'about/', title: 'About &middot; The team and the tech stack &middot; storying.app',
+    desc: 'Who is building Biblify, who is still needed, and the tools it is built with.',
+    body: () => [S.team, S.stack, S.contactAbout].join('\n') },
+};
+
+function pageHtml(key) {
+  const pg = PAGES[key], pre = '../'.repeat(pg.file.split('/').length - 1);
+  const canon = OG_URL + pg.path;
+  const navLinks = NAV.map(([p, label]) => `<a href="${pre}${p}"${p === pg.path ? ' class="cur"' : ''}>${label}</a>`).join('');
+  const out = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1035,60 +1324,64 @@ const html = `<!DOCTYPE html>
   gtag('config', '${GA_ID}');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>storying.app &middot; Oral Bible stories in 40 languages</title>
-<meta name="description" content="${DESC}">
+${pg.hero ? `<script>
+/* The site used to be one page. Addresses like /#process that were shared before the split go to the page that holds that section now. */
+(function(){var m={'#languages':'languages/','#process':'languages/#process','#features':'features/','#team':'about/#team','#stack':'about/'};var t=m[location.hash];if(t)location.replace(t)})();
+</script>` : ''}
+<title>${pg.title}</title>
+<meta name="description" content="${pg.desc}">
 <meta name="theme-color" content="#1C3144">
-<link rel="canonical" href="${OG_URL}">
+<link rel="canonical" href="${canon}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${LOGOSQ}">
-<link rel="preload" as="image" href="${HERO}" fetchpriority="high">
+${pg.hero ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetchpriority="high">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="storying.app">
-<meta property="og:url" content="${OG_URL}">
-<meta property="og:title" content="storying.app &middot; Oral Bible stories in 40 languages">
-<meta property="og:description" content="${DESC}">
+<meta property="og:url" content="${canon}">
+<meta property="og:title" content="${pg.title}">
+<meta property="og:description" content="${pg.desc}">
 <meta property="og:image" content="${OG_URL}og_image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="storying.app: oral Bible stories in 40 languages">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="storying.app &middot; Oral Bible stories in 40 languages">
-<meta name="twitter:description" content="${DESC}">
+<meta name="twitter:title" content="${pg.title}">
+<meta name="twitter:description" content="${pg.desc}">
 <meta name="twitter:image" content="${OG_URL}og_image.png">
 <style>${CSS}</style>
 </head>
 <body>
 <header id="top">
   <div class="wrap bar">
-    <a class="mk" href="#top">
+    <a class="mk" href="${pre || './'}">
       <img src="${LOGO}" alt="">
       <span class="mktext"><b>storying<span>.app</span></b><em>A library of oral Bible stories in 40 major languages</em></span>
     </a>
-    <nav>${NAV.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
-    <a class="navcta" href="#contact">Get involved</a>
+    <nav>${navLinks}</nav>
+    <a class="navcta" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a>
     <button class="navburger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="navmobile" id="navMobile">
     <div class="wrap">
-      <nav>${NAV.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}
-        <a class="navcta" href="#contact">Get involved</a></nav>
+      <nav>${navLinks}
+        <a class="navcta" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a></nav>
     </div>
   </div>
 </header>
 <main>
-${S.hero}
-${S.where}
-${S.solution}
-${S.sets}
-${S.langs}
-${S.find}
-${S.process}
-${S.stack}
-${S.team}
-${S.contact}
+${pg.body()}
 </main>
+<footer>
+  <div class="wrap fbar">
+    <div class="fm"><img src="${LOGOSQ}" alt="" loading="lazy"><b>storying<span>.app</span></b></div>
+    <div>An audio-based, mobile-first library of oral Bible stories in 40+ languages.</div>
+    <div>${HELLO}</div>
+  </div>
+  <div class="wrap"><nav class="flinks" aria-label="Footer"><a href="${pre || './'}">Home</a>${navLinks}<a href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a></nav></div>
+  ${pg.notes ? footNotes : ''}
+</footer>
 <script>
 /* On narrow screens the ten-country map crops to the band that holds all ten,
    roughly Brazil across to China, so it fits the width without scrolling. */
@@ -1098,18 +1391,6 @@ ${S.contact}
   function fit(){m.setAttribute('viewBox',innerWidth<=900?crop:full)}
   fit();
   var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)},{passive:true});
-})();
-(function(){
-  var links=[].slice.call(document.querySelectorAll('#top nav a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
-  if(!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      links.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id)});
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(function(s){io.observe(s)});
 })();
 /* Collapses the nav into a hamburger once the mark, links and CTA no longer fit one row,
    measured directly rather than at a fixed viewport width, so it still works correctly if
@@ -1133,11 +1414,32 @@ ${S.contact}
   mobile.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
   addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
+/* Copy buttons: a mailto link opens whatever mail program the device has set, which is
+   often not the one the person uses, so the address is shown and copied instead. */
+(function(){
+  [].forEach.call(document.querySelectorAll('.copybtn'),function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-copy'),done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1800)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){sel(b)})}
+      else sel(b);
+    });
+  });
+  function sel(b){var a=b.parentNode.querySelector('.mailaddr'),r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+})();
 </script>
 </body></html>`;
+  // Pages in a folder reach the shared assets one level up.
+  return pre ? out.replace(/(src|href)="(assets|features|languages|stories|about)\//g, `$1="${pre}$2/`) : out;
+}
 
+fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist', { recursive: true });
-fs.writeFileSync('dist/index.html', html);
+for (const key of Object.keys(PAGES)) {
+  const html = pageHtml(key), f = 'dist/' + PAGES[key].file;
+  fs.mkdirSync(f.replace(/\/[^/]*$/, ''), { recursive: true });
+  fs.writeFileSync(f, html);
+  console.log(key + ':', (html.length / 1024).toFixed(0) + 'KB · sections:', (html.match(/<section/g) || []).length);
+}
 // og_image.png is the Open Graph / Twitter card, a hand-designed asset (not a hero
 // screenshot). It is a committed file rather than a build step so a normal build needs
 // no browser.
@@ -1160,7 +1462,6 @@ function copyDir(src, dest) {
   }
 }
 copyDir('assets', 'dist/assets');
-console.log('site:', (html.length / 1024 / 1024).toFixed(2) + 'MB · sections:', (html.match(/<section/g) || []).length);
 
 /* The library browse page at /stories. It shares this file's CSS and nav so the two pages
    cannot drift apart; its own markup and behaviour live in build-stories.mjs. */
