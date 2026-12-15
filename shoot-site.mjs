@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 
 
-const PAGES = [['index.html', 'home'], ['features/index.html', 'features'], ['pricing/index.html', 'pricing'], ['languages/index.html', 'languages'], ['about/index.html', 'about'], ['stories/index.html', 'stories']];
+const PAGES = [['index.html', 'home'], ['biblify/index.html', 'biblify'], ['biblify/languages/index.html', 'languages'], ['story-groups/index.html', 'story-groups'], ['for-crafters/index.html', 'for-crafters'], ['about/index.html', 'about'], ['stories/index.html', 'stories']];
 const WIDTHS = [[1440, 'desktop'], [834, 'tablet'], [390, 'phone']];
 
 fs.mkdirSync('site-shots', { recursive: true });

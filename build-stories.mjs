@@ -1018,7 +1018,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stories &middot; storying.app</title>
+<title>Library &middot; Crafted Bible stories &middot; storying.app</title>
 <meta name="description" content="Every story in the storying.app library, by book of the Bible, story set and theme.">
 <meta name="theme-color" content="#1C3144">
 <link rel="canonical" href="${OG_URL}stories">
@@ -1027,7 +1027,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="storying.app">
 <meta property="og:url" content="${OG_URL}stories">
-<meta property="og:title" content="Stories &middot; storying.app">
+<meta property="og:title" content="Library &middot; Crafted Bible stories &middot; storying.app">
 <meta property="og:description" content="Every story in the storying.app library, by book of the Bible, story set and theme.">
 <meta property="og:image" content="${OG_URL}og_image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -1038,7 +1038,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
   <div class="wrap bar">
     <a class="mk" href="../">
       <img src="../${LOGO}" alt="">
-      <span class="mktext"><b>storying<span>.app</span></b><em>A library of oral Bible stories in 40 major languages</em></span>
+      <span class="mktext"><b>storying<span>.app</span></b><em>Everything you need to tell Bible stories</em></span>
     </a>
     <nav>${NAV.map(([p, label]) => `<a href="../${p}"${p === 'stories/' ? ' class="cur"' : ''}>${label}</a>`).join('')}</nav>
     <a class="navcta" href="https://biblify.app" target="_blank" rel="noopener">Open Biblify</a>
@@ -1056,7 +1056,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
 <main class="lib">
   <div class="wrap">
     <div class="libhead">
-      <h1>Stories</h1>
+      <h1>Library</h1>
       <p class="libcount"><b>${withSom}</b> stories</p>
     </div>
 
@@ -1101,7 +1101,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
 <footer>
   <div class="wrap fbar">
     <div class="fm"><img src="../${LOGOSQ}" alt="" loading="lazy"><b>storying<span>.app</span></b></div>
-    <div>An audio-based, mobile-first library of oral Bible stories in 40+ languages.</div>
+    <div>Crafted Bible stories, the Biblify app, and guides for Story Groups and crafters.</div>
     <div>hello@biblify.app</div>
   </div>
 </footer>

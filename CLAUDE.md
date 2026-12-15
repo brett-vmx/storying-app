@@ -5,20 +5,36 @@ the vision for **Biblify** (the listening app at biblify.app) and send people th
 potential contributors (graphic designers, language coordinators, native-speaker reviewers),
 advisors, and the missionaries and church planters who will use the stories.
 
-**Pages (14 Dec 2026 redesign, third pass the same day):** Home ("Introducing Biblify" hero with a Group Mode
-screenshot on a gradient card, The Need, The Solution with the Biblify home screen and three features, a closing Open Biblify call to action; the Notes and sources sit in small type in the footer),
-`/features/` (Build your own DBS app: Group Mode, custom steps, story sets as a bulleted list, custom playlists, Commands of Christ, craft a story,
-notes, storyboards, topics, privacy, each tagged Free or Paid; every screenshot links to its screen in Biblify via `SHOT_LINK`), `/pricing/` (Biblify is free! (mostly): one table of free then paid features, credits sold in packs of 10 for $10), `/languages/` ("40 Languages", the map on a light section, Every language, The Process,
-Become a language rep) , `/about/` (VMX Media and e3 Storying, team, tech stack) and `/stories/` (the library, unchanged,
-now just "194 stories" with no Sermon on the Mount callout). The nav's call to action is Open Biblify.
+**Pages (restructured 15 December 2026).** The tagline is "Everything you need to tell Bible stories" (`TAGLINE` in
+`build-site.mjs`): storying.app is a resource site for people doing Bible storying, with Biblify as the digital
+version. Nav: **Biblify**, **Library**, **Story Groups**, **For Crafters**, **About**, then the Open Biblify call to action.
+- **Home:** Biblify hero ("Introducing Biblify", kept as the announcement), The Need ("739 million people still cannot read
+  it, and 5.7 billion people would rather listen to the Bible than read it"), The Solution (Bible storying, with three links
+  down the page), teaser sections for Story Groups and For Crafters, "Biblify is Bible storying on your phone" (the digital
+  version, home screenshot plus three features), a closing Open Biblify call to action. Notes and sources sit in the footer.
+- **`/biblify/`** (was Features, Pricing and Languages): Biblify hero, Build your own DBS app (Bible Stories + Group Mode +
+  Playlists), Features (each tagged Free or Paid; every screenshot links to its Biblify screen via `SHOT_LINK`), Pricing
+  (paid features table only, credits sold in packs of 10 for $10), and a closing call to action whose second button goes to
+  Languages.
+- **`/biblify/languages/`** (a subpage of Biblify, with a "Back to Biblify" crumb): "40 Languages", the map, Every
+  language, The Process, Become a language rep.
+- **`/story-groups/`** ("How a Story Group Works": the process wheel, the eight steps, Discussion Questions (purple numbers) and
+  Application Questions (teal), mirroring Biblify's Group Mode, then a call to action) and **`/for-crafters/`** (Four things that
+  make a good story, Five things that kill a good story, the Bible Text vs Crafted Story comparison for Jesus Heals the Paralytic,
+  the Don't Memorize. Internalize! box, then a call to action). Since 15 December 2026 the wording, the wheel image and the
+  comparison text come from the e3 Storying site, at Brett's request (he and Todd wrote it). The pages still must not
+  name e3 Storying. The comparison's Bible text is NIV, copied as it is on that site.
+- **`/about/`** (VMX Media and e3 Storying, team, tech stack) and **`/stories/`** (the library, now titled Library).
+- **Old addresses:** `/features/`, `/pricing/` and `/languages/` are small redirect pages written by the build (they keep a
+  `#hash`), and the home page's old `#section` script points at the new homes.
 storying.app may link to Biblify; Biblify never links back. Contact is **hello@biblify.app**, shown as text with a
-Copy button, never a mailto button. The set domains (creationtochrist.app and the rest) are no
-longer promoted here; the plan is to redirect them to Biblify set pages.
+Copy button, never a mailto button. The set domains (creationtochrist.app and the rest) are no longer promoted here; the plan
+is to redirect them to Biblify set pages.
 
 ## How this builds
 
-`node build-site.mjs` reads the data and assets and writes **six pages**: Home (`dist/index.html`),
-`dist/features/`, `dist/pricing/`, `dist/languages/`, `dist/about/` (all from `PAGES` and `pageHtml()` in `build-site.mjs`) and
+`node build-site.mjs` reads the data and assets and writes Home (`dist/index.html`), `dist/biblify/`, `dist/biblify/languages/`, `dist/story-groups/`,
+`dist/for-crafters/`, `dist/about/` (all from `PAGES` and `pageHtml()` in `build-site.mjs`), the old-address redirects, and
 the story library at `dist/stories/index.html`. Real Biblify screenshots live in `assets/biblify/`. There is no bundler,
 no framework. Images are referenced by path (see `ap()` in `build-site.mjs`), not inlined
 as base64: this lets the browser paint text immediately and fetch images afterward, which

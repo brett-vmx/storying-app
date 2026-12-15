@@ -167,8 +167,9 @@ const footNotes = `<div class="wrap fnotes" id="notes">
 </div>`;
 
 const NAV = [
-  ['features/', 'Features'], ['pricing/', 'Pricing'], ['languages/', 'Languages'], ['stories/', 'Stories'], ['about/', 'About'],
+  ['biblify/', 'Biblify'], ['stories/', 'Library'], ['story-groups/', 'Story Groups'], ['for-crafters/', 'For Crafters'], ['about/', 'About'],
 ];
+const TAGLINE = 'Everything you need to tell Bible stories';
 
 const CSS = `
 :root{
@@ -794,7 +795,7 @@ footer .fm span{color:var(--tealL)}
 .sbframe{background:#fff;border-radius:16px;padding:10px;box-shadow:0 22px 54px rgba(28,49,68,.28)}
 .sbframe img{display:block;width:100%;height:auto;border-radius:9px}
 #features .setgrid,.sec .setgrid{margin-top:clamp(36px,4.5vw,56px)}
-#solution .fc{background:var(--navy-c)}
+#solution .fc,#digital .fc{background:var(--navy-c)}
 #solution .threecard{margin-top:clamp(30px,3.6vw,44px)}
 .smallhelp{margin-top:26px!important;font-size:15px!important}
 .smallhelp b{font-weight:700;color:#fff}
@@ -833,10 +834,10 @@ a.phone:focus-visible,a.sbframe:focus-visible,a.ctaphone:focus-visible{outline:3
 .solgrid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(32px,5.5vw,80px);align-items:center;margin-top:clamp(34px,4.4vw,54px)}
 .solshot .phone{max-width:290px;margin:0 auto}
 .solfeats{display:grid;gap:16px}
-#solution .fc{display:flex;gap:20px;align-items:flex-start;text-align:left;padding:24px 26px}
-#solution .fc .fcico{margin:0;flex:none;width:54px;height:54px}
-#solution .fc h4{font-size:21px}
-#solution .fc p{font-size:15.5px;margin-top:6px}
+#digital .fc{display:flex;gap:20px;align-items:flex-start;text-align:left;padding:24px 26px}
+#digital .fc .fcico{margin:0;flex:none;width:54px;height:54px}
+#digital .fc h4{font-size:21px}
+#digital .fc p{font-size:15.5px;margin-top:6px}
 .fscta.left{justify-content:flex-start;margin-top:10px}
 @media (max-width:860px){.solgrid{grid-template-columns:minmax(0,1fr)}.solshot .phone{max-width:250px}}
 /* features: story sets as a bulleted list, and the closing call to action */
@@ -903,6 +904,93 @@ a.phone:focus-visible,a.sbframe:focus-visible,a.ctaphone:focus-visible{outline:3
 .orgrow .tico{margin-bottom:0;flex:none}
 .orgname{font-size:17px;font-weight:700;line-height:1.2;color:#eaf1f4;text-decoration:none}
 .orgname:hover{text-decoration:underline}
+/* ---- 15 Dec 2026: restructure (home teasers, Story Groups, For Crafters, Biblify page) ---- */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+a.pil{display:flex;gap:16px;align-items:flex-start;background:var(--navy-c);border:1px solid rgba(255,255,255,.16);border-radius:15px;padding:22px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+a.pil:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+a.pil:focus-visible{outline:3px solid var(--tealL);outline-offset:3px}
+.pil .pico{width:48px;height:48px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.pil h4{font-size:20px;font-weight:680;color:#eaf1f4;line-height:1.2}
+.pil p{font-size:14.5px;line-height:1.55;color:#adc2ce;margin-top:6px}
+@media (max-width:900px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.stack3{display:grid;gap:12px;width:100%;max-width:460px}
+.look{background:#fff;border:1px solid rgba(28,49,68,.16);border-left:6px solid var(--teal);border-radius:14px;padding:16px 18px}
+.look.up{border-left-color:var(--lav)}.look.ahead{border-left-color:var(--pink)}
+.look b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.look span{display:block;font-size:15.5px;line-height:1.5;color:var(--ink-s);margin-top:4px}
+.quals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.qual{background:var(--navy-c);border:1px solid rgba(255,255,255,.16);border-radius:15px;padding:20px 18px;color:#fff}
+.qual .qico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.qual b{display:block;font-size:17px;font-weight:700;color:#fff;margin-top:12px}
+.qual span{display:block;font-size:14px;line-height:1.5;color:#c2d4de;margin-top:4px}
+@media (max-width:460px){.quals{grid-template-columns:minmax(0,1fr)}}
+.sgsteps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:980px;margin:clamp(28px,4vw,44px) auto 0}
+.sgsteps li{counter-increment:s;position:relative;background:#fff;border:1px solid rgba(28,49,68,.16);border-radius:15px;padding:18px 20px 18px 68px}
+.sgsteps li::before{content:counter(s);position:absolute;left:18px;top:17px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sgsteps b{display:block;font-size:18px;font-weight:700;color:var(--ink)}
+.sgsteps span{display:block;font-size:15px;line-height:1.55;color:var(--ink-s);margin-top:3px}
+.sec:not(.lt) .sgsteps li{background:var(--navy-c);border-color:rgba(255,255,255,.16)}
+.sec:not(.lt) .sgsteps b{color:#fff}.sec:not(.lt) .sgsteps span{color:#c2d4de}
+.sgsteps.k li::before{background:var(--pink)}
+@media (max-width:760px){.sgsteps{grid-template-columns:minmax(0,1fr)}}
+.qlist{list-style:none;counter-reset:q;display:grid;gap:10px;width:100%;max-width:520px}
+.qlist li{counter-increment:q;position:relative;background:var(--navy-c);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px 18px 15px 58px;font-size:16px;line-height:1.45;color:#eaf1f4}
+.qlist li::before{content:counter(q);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--lav);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.crumb{display:inline-block;font-size:14px;font-weight:700;color:var(--tealL);text-decoration:none;margin-bottom:18px}
+.crumb:hover{text-decoration:underline}
+.btn.lineD{border-color:rgba(28,49,68,.45);color:var(--ink)}.btn.lineD:hover{background:rgba(28,49,68,.07)}
+.ftxt .ctabtns.left .btn.primary{color:#fff}
+/* 15 Dec 2026, second pass */
+.credh{text-align:center;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);margin:clamp(40px,5vw,60px) 0 0;line-height:1.2}
+.sgwheel{max-width:420px;margin:clamp(26px,4vw,40px) auto 0}
+.sgwheel img{width:100%;height:auto;display:block}
+#pricing+#also{padding-top:0}
+#sg-process{padding-top:clamp(34px,4vw,50px)}
+.qwrap{max-width:680px}
+.qwrap .qh{font-size:clamp(24px,3.2vw,32px);font-weight:700;color:#fff;margin:0 0 10px;line-height:1.2}
+.qwrap .qp{font-size:16.5px;line-height:1.6;color:#c2d4de;margin-bottom:20px}
+.qwrap .qlist{max-width:none}
+.qlist.t li::before{background:var(--teal)}
+.qwrap .ontheway{font-size:15px;color:#c2d4de;margin-top:clamp(28px,4vw,40px);line-height:1.55;text-align:center}
+.mk{font-style:normal;color:#137F97}
+.mk.kill{color:#E8799F}
+.quals.q4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px;margin:clamp(28px,4vw,44px) auto 0}
+@media (max-width:980px){.quals.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.quals.q4{grid-template-columns:minmax(0,1fr)}}
+.sgsteps i{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#E8799F;margin-top:8px}
+.sgsteps i+span{margin-top:2px}
+/* Bible text vs crafted story */
+.hl-faithful{background:#fef08a}.hl-understandable{background:#bae6fd}.hl-natural{background:#bbf7d0}.hl-interesting{background:#fed7aa}
+mark{color:inherit;padding:0 1px;border-radius:2px}
+.legend-grid{display:grid;grid-template-columns:auto auto;align-items:center;gap:8px 16px;justify-content:center;margin:clamp(24px,3vw,32px) 0 clamp(26px,3vw,36px)}
+.legend-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap;justify-self:end}
+.legend-pill.hl-faithful{color:#92400e}.legend-pill.hl-understandable{color:#1e40af}.legend-pill.hl-natural{color:#166534}.legend-pill.hl-interesting{color:#9a3412}
+.legend-desc{font-size:14px;color:#374151;justify-self:start}
+.cmpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1040px;margin:0 auto}
+.cmpcol{background:#fff;border:1px solid rgba(28,49,68,.2);border-radius:14px;padding:clamp(18px,2.4vw,26px)}
+.cmphead{display:flex;align-items:baseline;gap:8px}
+.cmphead b{font-size:17px;color:var(--ink)}
+.wcount{background:#f0f0f0;border-radius:999px;padding:2px 9px;font-size:12px;color:#6b7280}
+.cmpref{font-size:12.5px;color:#6b7280;margin:3px 0 16px}
+.cmptext p{font-size:15px;line-height:1.7;color:#4b5563;margin-bottom:14px}
+.cmptext p:last-child{margin-bottom:0}
+.cmpmore{text-align:center;margin-top:10px;display:none}
+.read-more-btn{background:none;border:0;color:#137F97;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:4px 0}
+@media (max-width:760px){
+  .cmpgrid{grid-template-columns:minmax(0,1fr)}
+  .cmptext{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .cmptext.expanded{display:block;overflow:visible}
+  .cmpmore{display:block}
+  .legend-grid{grid-template-columns:minmax(0,auto) minmax(0,auto);gap:8px 10px}
+  .legend-desc{font-size:13px}
+}
+.internalize{background:#f0f9ff;border-left:4px solid var(--teal);border-radius:10px;padding:clamp(20px,3vw,28px) clamp(20px,3.4vw,34px);max-width:740px;margin:clamp(30px,4vw,44px) auto 0}
+.internalize h3{font-size:clamp(20px,2.6vw,24px);font-weight:700;color:var(--navy);margin:0 0 10px}
+.internalize p{font-size:15.5px;line-height:1.7;color:#4b5563;margin-bottom:20px}
+.internalize-btn{display:inline-block;background:#fff;border:2px solid var(--teal);color:#137F97;border-radius:9px;padding:10px 20px;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,color .15s}
+.internalize-btn:hover{background:var(--teal);color:#fff}
+
+
 `;
 
 
@@ -926,7 +1014,7 @@ const ticks = a => `<ul class="ticks">${a.map(t => `<li>${t}</li>`).join('')}</u
 const setLinks = `<ul class="setlinks">${SETS.map(([, name, id]) => `<li><a href="${BIBLIFY}/set/${id}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`;
 const FEATS = [
   { id: 'group-mode', fp: 'Free', title: 'Group Mode (DBS)',
-    body: `<p>Group Mode turns Biblify into an audio-based DBS app following the &ldquo;Three Thirds&rdquo; meeting format of Look Back, Look Up, Look Ahead.</p>`,
+    body: `<p>Turn on Group Mode to turn Biblify into an audio-based DBS app following the &ldquo;Three Thirds&rdquo; meeting format of Look Back, Look Up, Look Ahead.</p>`,
     shot: phone('group-mode', 'Biblify in Group Mode, showing step 11 of 15 and a discussion question') },
   { id: 'custom-steps', fp: 'Paid', title: 'Custom Group Mode Steps',
     body: `<p>Create your own Group Mode steps, then share them with your group or network.</p>${ticks(['Reorder the steps', 'Rename a step', 'Change the wording'])}`,
@@ -953,34 +1041,57 @@ const FEATS = [
     body: `<p>Stories are tagged by topic so that you can do topical studies on</p>${ticks(['money', 'exorcisms', 'humility', 'leadership', 'spiritual warfare', 'persecution', 'suffering and grief', '...and many more!'])}`,
     shot: phone('topics', 'The Biblify search screen, with story types such as Parables, Teachings, Miracles and Healings') },
   { id: 'privacy', fp: 'Free', title: 'Privacy and Security',
-    body: `<p>Users in sensitive contexts:</p>${ticks(['Anonymous accounts', 'Incognito mode', 'Turn off analytics', 'Clear history', 'Clear story progress', 'Delete all notes'])}`,
+    body: `<p>For users in sensitive contexts:</p>${ticks(['Anonymous accounts', 'Incognito mode', 'Turn off analytics', 'Clear history', 'Clear story progress', 'Delete all notes'])}`,
     shot: phone('privacy', 'The Biblify Privacy and Security settings, with switches for Incognito and Analytics') },
 ];
 
-const S = {
-  hero: `
+const HERO_SUB = 'Biblify is an audio-based, customizable DBS app of over 150 Bible stories.';
+const heroSection = (h1, ghost, shot = ['group-mode', 'Biblify playing the story of Creation in Group Mode, with a discussion question on screen']) => `
 <section class="sec-hero">
   <div id="hero">
     <div class="tmap" aria-hidden="true"><svg viewBox="0 0 ${W.w} ${W.h}"><path d="${W.world}"/></svg></div>
     <div class="wrap herogrid">
       <div class="herotext">
-        <h1 class="bigclaim">Introducing Biblify</h1>
-        <p class="herosub">Biblify is an audio-based, customizable DBS app of oral Bible stories for illiterate and oral-preference learners.</p>
+        <h1 class="bigclaim">${h1}</h1>
+        <p class="herosub">${HERO_SUB}</p>
         <div class="herobtns">
           <a class="btn primary" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a>
-          <a class="btn ghost" href="features/">Features</a>
+          <a class="btn ghost" href="${ghost[0]}">${ghost[1]}</a>
         </div>
       </div>
-      <div class="heroshot">${phone('group-mode', 'Biblify playing the story of Creation in Group Mode, with a discussion question on screen', false)}</div>
+      <div class="heroshot">${phone(shot[0], shot[1], false)}</div>
     </div>
   </div>
-</section>`,
+</section>`;
+
+const ctaCard = ({ id, h2, p = 'Listening is free. There is nothing to install and no account to make.', second = '', after = '', shot = 'group-mode' }) => `
+<section class="sec paper lt" id="${id}">
+  <div class="wrap">
+    <div class="ctacard">
+      <div class="ctatxt">
+        <div class="kicker">Try it yourself</div>
+        <h2>${h2}</h2>
+        <p>${p}</p>
+        <div class="ctabtns left">
+          <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
+          ${second}
+        </div>
+        ${after}
+      </div>
+      <a class="ctaphone" href="${BIBLIFY}" target="_blank" rel="noopener" aria-label="Open Biblify"><div class="phone"><img src="${BIB(shot)}" alt="" width="640" height="1385" loading="lazy"></div></a>
+    </div>
+  </div>
+</section>`;
+
+const S = {
+  hero: heroSection('Introducing Biblify', ['biblify/', 'Learn more']),
+  bhero: heroSection('Biblify', ['#pricing', 'See pricing'], ['home-sets', 'The Biblify home screen, showing the featured story sets']),
 
   where: `
 <section class="sec white lt" id="need">
   <div class="wrap">
     <h2>The Need</h2>
-    <p class="sub">Even though the Bible has been translated into hundreds of languages, <b class="cl-pink">739 million</b> people still cannot read it, and <b class="cl-teal">5.7 billion</b> would prefer not to.${ref('need')}</p>
+    <p class="sub">Even though the Bible has been translated into hundreds of languages, <b class="cl-pink">739 million</b> people still cannot read it, and <b class="cl-teal">5.7 billion</b> people would rather listen to the Bible than read it.${ref('need')}</p>
     <p class="sub" style="margin-top:28px"><b>More than half of the world's illiterate adults live in the 10 countries below.</b>
       <span class="cl-pink">8 are in the 10/40 Window.${ref('ten')}</span>
       <span class="cl-teal">9 will be covered by Biblify.</span></p>
@@ -995,7 +1106,55 @@ const S = {
 <section class="sec" id="solution">
   <div class="wrap">
     <h2>The Solution</h2>
-    <p class="sub"><b>Biblify</b> is a customizable Discovery Bible Study (DBS) app of over 150 audio-based Bible stories, crafted for illiterate and oral-preference learners.</p>
+    <p class="sub"><b>Bible storying.</b> People who learn by listening have always passed on what matters through stories. Bible storying does the same with Scripture: a story is crafted from a Bible passage, told aloud, retold by everyone in a small group, and talked through until it changes how they live.</p>
+    <div class="pillars">
+      <a class="pil" href="#story-groups"><div class="pico i-lav">${ic('users', 24, '#fff')}</div><div><h4>Story Groups</h4><p>Small groups hear a story, retell it, and talk it through.</p></div></a>
+      <a class="pil" href="#for-crafters"><div class="pico i-pink">${ic('pencil-line', 24, '#fff')}</div><div><h4>For Crafters</h4><p>Turn a Bible passage into a story that can be heard once and retold.</p></div></a>
+      <a class="pil" href="#digital"><div class="pico i-teal">${ic('headphones', 24, '#fff')}</div><div><h4>Biblify</h4><p>Bible storying on your phone: the stories, the audio and the group questions.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper lt" id="story-groups">
+  <div class="wrap ftr">
+    <div class="ftxt">
+      <div class="kicker">Story Groups</div>
+      <h3>A small group, a story and a few good questions</h3>
+      <p>A Story Group is a small gathering of friends, family or believers who hear a Bible story, retell it to each other, and talk it through. Anyone can lead one, and no one needs to read.</p>
+      <p>The same simple process works with every story, from the first meeting to the hundredth.</p>
+      <div class="ctabtns left"><a class="btn primary" href="story-groups/">How a Story Group works</a></div>
+    </div>
+    <div class="fshot"><div class="stack3">
+      <div class="look"><b>Look back</b><span>How did you obey what you learned? Who did you tell?</span></div>
+      <div class="look up"><b>Look up</b><span>What does this story teach us about God? About people?</span></div>
+      <div class="look ahead"><b>Look ahead</b><span>What will you do? Who will you tell?</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="for-crafters">
+  <div class="wrap ftr rev">
+    <div class="ftxt">
+      <div class="kicker">For Crafters</div>
+      <h3>Craft stories that people can hear once and retell</h3>
+      <p>Crafting turns a Bible passage into a story that can be told aloud. A well-crafted story stays faithful to the text, and it is clear, natural and interesting to listen to.</p>
+      <p>It takes practice, and a few simple rules make it much easier.</p>
+      <div class="ctabtns left"><a class="btn primary" href="for-crafters/">Learn to craft stories</a></div>
+    </div>
+    <div class="fshot"><div class="quals">
+      <div class="qual"><div class="qico i-teal">${ic('book-open', 22, '#fff')}</div><b>Faithful</b><span>Accurate to Scripture, with nothing added.</span></div>
+      <div class="qual"><div class="qico i-lav">${ic('ear', 22, '#fff')}</div><b>Understandable</b><span>Clear the first time it is heard.</span></div>
+      <div class="qual"><div class="qico i-pink">${ic('mic', 22, '#fff')}</div><b>Natural</b><span>Sounds like speech, not reading aloud.</span></div>
+      <div class="qual"><div class="qico i-teal">${ic('zap', 22, '#fff')}</div><b>Interesting</b><span>Concrete words and scenes you can picture.</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec paper lt" id="digital">
+  <div class="wrap">
+    <div class="kicker" style="text-align:center">The Bible Storying app</div>
+    <h2>Biblify</h2>
+    <p class="sub"><b>Biblify</b> is a customizable Discovery Bible Study (DBS) app of over 150 Bible stories, crafted for illiterate and oral-preference learners.</p>
     <div class="solgrid">
       <div class="solshot">${phone('home-sets', 'The Biblify home screen, showing the featured story sets')}</div>
       <div class="solfeats">
@@ -1005,7 +1164,7 @@ const S = {
           <p>Group Mode follows each story with discussion questions, one at a time, in the Look Back, Look Up, Look Ahead pattern of a Discovery Bible Study.</p></div></div>
         <div class="fc"><div class="fcico i-pink">${ic('pencil-line', 26, '#fff')}</div><div><h4>Make your own</h4>
           <p>Write your own stories, group steps and playlists, and share them with a link. That is a Discovery Bible Study app built for your people.</p></div></div>
-        <div class="fscta left"><a class="btn primary" href="features/">${ic('layout-grid', 18, '#fff', 2.2)} See every feature</a></div>
+        <div class="fscta left"><a class="btn primary" href="biblify/">${ic('layout-grid', 18, '#fff', 2.2)} Learn about Biblify</a></div>
       </div>
     </div>
   </div>
@@ -1014,6 +1173,7 @@ const S = {
   langs: `
 <section class="sec" id="languages">
   <div class="wrap">
+    <a class="crumb" href="biblify/">&larr; Biblify</a>
     <h2>40 Languages</h2>
     <p class="sub">Biblify will be translated into 40 languages - ${w40} major 10/40 Window languages and ${40 - w40} massive trade languages covering ${fmtWord(totalNative)} people.</p>
     <div class="repcall">
@@ -1149,21 +1309,27 @@ const S = {
   </div>
 </section>`,
 
-  features: `
-<section class="sec" id="features">
+  build: `
+<section class="sec paper lt" id="build">
   <div class="wrap">
-    <div class="kicker" style="text-align:center">Features</div>
     <h2>Build your own DBS app</h2>
     <p class="sub">With custom stories, custom DBS steps, and custom playlists, you can easily create your own custom shareable DBS app with Biblify.</p>
     <div class="eq">
-      <div class="eqc"><div class="eqi i-teal">${ic('book-open', 22, '#fff')}</div><b>Stories</b><span>Use the library, or craft your own from any Bible passage.</span></div>
+      <div class="eqc"><div class="eqi i-teal">${ic('book-open', 22, '#fff')}</div><b>Bible Stories</b><span>Use our library or craft your own from any Bible passage.</span></div>
       <div class="eqo" aria-hidden="true">+</div>
-      <div class="eqc"><div class="eqi i-lav">${ic('users', 22, '#fff')}</div><b>Group steps</b><span>Keep the built-in questions, or write the ones your group uses.</span></div>
+      <div class="eqc"><div class="eqi i-lav">${ic('users', 22, '#fff')}</div><b>Group Mode</b><span>Keep the built-in questions, or write the ones your group uses.</span></div>
       <div class="eqo" aria-hidden="true">+</div>
       <div class="eqc"><div class="eqi i-pink">${ic('list', 22, '#fff')}</div><b>Playlists</b><span>Put them in order and share them with one link.</span></div>
       <div class="eqo" aria-hidden="true">=</div>
       <div class="eqc res"><b>Your own DBS app</b></div>
     </div>
+  </div>
+</section>`,
+
+  features: `
+<section class="sec" id="features">
+  <div class="wrap">
+    <h2>Features</h2>
   </div>
 </section>
 
@@ -1177,46 +1343,15 @@ ${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id=
     <div class="fshot${f.cls ? ' ' + f.cls : ''}">${f.shot}</div>
   </div>
   ${f.after || ''}
-</section>`).join('\n\n')}
-
-<section class="sec" id="also">
-  <div class="wrap">
-    <div class="ctacard">
-      <div class="ctatxt">
-        <div class="kicker">Try it yourself</div>
-        <h2>Open Biblify and build your own DBS app</h2>
-        <p>Listening is free. There is nothing to install and no account to make.</p>
-        <div class="ctabtns left">
-          <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
-          <a class="btn line" href="../pricing/">See pricing</a>
-        </div>
-        <p class="ontheway"><b>On the way:</b> every story in all 40 languages, listening offline, and apps for iPhone and Android.</p>
-      </div>
-      <a class="ctaphone" href="${BIBLIFY}" target="_blank" rel="noopener" aria-label="Open Biblify"><div class="phone"><img src="${BIB('group-mode')}" alt="" width="640" height="1385" loading="lazy"></div></a>
-    </div>
-  </div>
-</section>`,
+</section>`).join('\n\n')}`,
 
   pricing: `
-<section class="sec" id="pricing">
+<section class="sec paper lt" id="pricing">
   <div class="wrap">
     <div class="kicker" style="text-align:center">Pricing</div>
     <h2>Biblify is free! (mostly)</h2>
     <p class="sub">Biblify is free for most users. The only things that cost money are crafting a new story, generating audio, or generating a story image.</p>
-  </div>
-</section>
-
-<section class="sec paper lt" id="table">
-  <div class="wrap">
-    <div class="ptablebox">
-    <table class="ptable big">
-      <thead><tr><th>Free features</th><th>Cost</th></tr></thead>
-      <tbody>
-        ${['Listen to any story', 'Group Mode', 'Create a custom playlist', 'Share a custom playlist', 'Notes', 'Import custom Group Mode steps'].map(t => `<tr><td>${t}</td><td class="fr">Free</td></tr>`).join('\n        ')}
-      </tbody>
-    </table>
-    </div>
-    <div class="ptablebox">
+    <div class="ptablebox" style="margin-top:clamp(28px,4vw,44px)">
     <table class="ptable big">
       <thead><tr><th>Paid features</th><th>Cost</th></tr></thead>
       <tbody>
@@ -1228,24 +1363,147 @@ ${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id=
     </table>
     </div>
     <p class="ptnote">For example, creating a new story is 6 credits or $6 - 1 for the crafted story text, 3 for generating the audio, and 2 for the story image.</p>
+    <h3 class="credh">Credits are sold in packs of 10 for $10 per pack</h3>
+    <div class="packrow">
+      <div class="pack"><b>10</b><span>credits</span></div>
+      <div class="packeq" aria-hidden="true">=</div>
+      <div class="pack"><b>$10</b><span>per pack</span></div>
+    </div>
+  </div>
+</section>`,
+
+  cta: ctaCard({ id: 'also', h2: 'Open Biblify and build your own DBS app', second: `<a class="btn line" href="biblify/languages/">${ic('languages', 18, '#fff')} See the languages</a>`,
+    after: `<p class="ontheway"><b>On the way:</b> every story in all 40 languages, listening offline, and apps for iPhone and Android.</p>` }),
+
+  groupsPage: `
+<section class="sec" id="sg-top">
+  <div class="wrap">
+    <div class="kicker" style="text-align:center">Story Groups</div>
+    <h2>How a Story Group Works</h2>
+    <p class="sub">A simple process that anyone can lead.</p>
+    <div class="sgwheel"><img src="${ap('assets/story-group-wheel.webp')}" alt="The Story Group process wheel: pray, then I tell twice, we tell, we act out, pair up and tell part, pair up and tell full, and I retell, with the words Tell, Like, God, Man and Obey around the edge" width="510" height="512" loading="lazy"></div>
   </div>
 </section>
 
-<section class="sec" id="credits">
-  <div class="wrap ftr rev">
-    <div class="ftxt">
-      <div class="kicker">Credits</div>
-      <h3>Credits are sold in packs of 10 for $10 per pack</h3>
-      <div class="packrow left">
-        <div class="pack"><b>10</b><span>credits</span></div>
-        <div class="packeq" aria-hidden="true">=</div>
-        <div class="pack"><b>$10</b><span>per pack</span></div>
-      </div>
-      <div class="ctabtns left"><a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a></div>
-    </div>
-    <div class="fshot">${phone('create-tab', 'The Biblify Create tab, listing New playlist, New story, New Commands story and New Group Mode steps with their prices')}</div>
+<section class="sec paper lt" id="sg-process">
+  <div class="wrap">
+    <ol class="sgsteps">
+      <li><b>Pray</b><span>Open the gathering with prayer.</span></li>
+      <li><b>Worship</b><span>Sing or worship together.</span></li>
+      <li><b>Review</b><span>Reconnect with the last story. What did you learn? Can anyone retell it?</span></li>
+      <li><b>Celebrate obedience</b><span>Share how you obeyed what you learned, and whether you told the story to anyone.</span></li>
+      <li><b>New story</b><span>Hear the new story told or played twice, retell it piece by piece, then act it out.</span></li>
+      <li><b>Practice</b><span>Retell half the story to a partner, then the whole story to someone new.</span></li>
+      <li><b>Discussion questions</b><span>Talk it through with the same questions every time (below).</span></li>
+      <li><b>Commissioning prayer</b><span>Decide who you will tell this story to, and pray for them.</span></li>
+    </ol>
   </div>
-</section>`,
+</section>
+
+<section class="sec" id="sg-questions">
+  <div class="wrap qwrap">
+    <h3 class="qh">Discussion Questions</h3>
+    <p class="qp">These questions are the same for every story. Because they never change, anyone in the group can ask them, and everyone learns to think about a story the same way.</p>
+    <ol class="qlist">
+      <li>What did you like about that story?</li>
+      <li>Is there anything you didn&rsquo;t understand or like about the story?</li>
+      <li>What does this story teach us about God or Jesus?</li>
+      <li>What does this story teach us about people?</li>
+      <li>After hearing this story, is there anything you need to believe?</li>
+    </ol>
+    <h3 class="qh" style="margin-top:clamp(34px,5vw,52px)">Application Questions</h3>
+    <ol class="qlist t">
+      <li>After hearing this story, what do you need to do or change in your life?</li>
+      <li>Who will you tell this story to? When will you tell them? Let&rsquo;s pray for them.</li>
+    </ol>
+    <p class="ontheway">Biblify's Group Mode walks a group through these steps, one at a time, with audio.</p>
+  </div>
+</section>
+
+${ctaCard({ id: 'sg-cta', h2: 'Open Biblify and try out Group Mode.' })}`,
+
+  craftersPage: `
+<section class="sec" id="cr-top">
+  <div class="wrap">
+    <div class="kicker" style="text-align:center">For Crafters</div>
+    <h2>Craft stories that people can hear once and retell</h2>
+    <p class="sub">Crafting turns a Bible passage into a story that can be told aloud. It stays faithful to the text, and it is clear, natural and easy to remember.</p>
+  </div>
+</section>
+
+<section class="sec paper lt" id="cr-good">
+  <div class="wrap">
+    <h2>Four things that <em class="mk">make</em> a good story</h2>
+    <p class="sub">These four principles guide every well-crafted Bible story.</p>
+    <div class="quals q4">
+      <div class="qual"><div class="qico i-teal">${ic('book-open', 22, '#fff')}</div><b>Faithful to Scripture</b><span>The story must accurately represent the biblical text. Nothing added. Just simplified.</span></div>
+      <div class="qual"><div class="qico i-lav">${ic('ear', 22, '#fff')}</div><b>Understandable to Listeners</b><span>Every word should be immediately clear to someone hearing it for the first time.</span></div>
+      <div class="qual"><div class="qico i-pink">${ic('mic', 22, '#fff')}</div><b>Natural Sounding</b><span>The story should sound like something a real person would say out loud, not read aloud.</span></div>
+      <div class="qual"><div class="qico i-teal">${ic('zap', 22, '#fff')}</div><b>Interesting to Hear</b><span>Use vivid, concrete language and strong verbs that engage the listener and make the story memorable.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cr-killers">
+  <div class="wrap">
+    <h2>Five things that <em class="mk kill">kill</em> a good story</h2>
+    <p class="sub">Avoid these killers if you don't want to lose your audience.</p>
+    <ol class="sgsteps k">
+      <li><b>Too Long</b><i>Solution</i><span>Shoot for 1-3 minutes per story.<br>4 minutes max.</span></li>
+      <li><b>Too Many Names</b><i>Solution</i><span>Use only people and place names that are essential to the story or story set.</span></li>
+      <li><b>Speeches and Teachings</b><i>Solution</i><span>Summarize the main point or core teaching.</span></li>
+      <li><b>Lists of 3 or more</b><i>Solution</i><span>Reduce to the most important 1 or 2 items.</span></li>
+      <li><b>Christianese</b><i>Solution</i><span>Only use words the listener will know the first time they hear it.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec white lt" id="cr-compare">
+  <div class="wrap">
+    <div class="kicker" style="text-align:center">Bible Text vs. Crafted Story</div>
+    <h2>Jesus Heals the Paralytic</h2>
+    <p class="sub">See how we crafted &ldquo;Jesus Heals the Paralytic&rdquo; below.</p>
+    <div class="legend-grid">
+      <span class="legend-pill hl-faithful"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Faithful</span><span class="legend-desc">key theology preserved</span>
+      <span class="legend-pill hl-understandable"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 0 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg> Understandable</span><span class="legend-desc">simplified or removed terms</span>
+      <span class="legend-pill hl-natural"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Natural</span><span class="legend-desc">storytelling language</span>
+      <span class="legend-pill hl-interesting"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Interesting</span><span class="legend-desc">vivid, energetic language</span>
+    </div>
+    <div class="cmpgrid">
+      <div class="cmpcol">
+        <div class="cmphead"><b>Bible Text</b><span class="wcount">252 words</span></div>
+        <p class="cmpref">Luke 5:17-26 (NIV)</p>
+        <div class="cmptext" id="bible-prose">
+          <p>One day Jesus was teaching, and <mark class="hl-understandable">Pharisees and teachers of the law</mark> were sitting there. They had come from every village of <mark class="hl-understandable">Galilee and from Judea and Jerusalem</mark>. And the power of the Lord was with Jesus to heal the sick. Some men came carrying a paralyzed man on a mat and tried to take him into the house to lay him before Jesus. When they could not find a way to do this because of the crowd, they went up on the roof and lowered him on his mat through the tiles into the middle of the crowd, right in front of Jesus.</p>
+          <p>When Jesus saw their faith, he said, <mark class="hl-faithful">&ldquo;Friend, your sins are forgiven.&rdquo;</mark></p>
+          <p>The <mark class="hl-understandable">Pharisees and the teachers of the law</mark> began thinking to themselves, &ldquo;Who is this fellow who speaks blasphemy? Who can forgive sins but God alone?&rdquo;</p>
+          <p>Jesus knew what they were thinking and asked, &ldquo;Why are you thinking these things in your hearts? Which is easier: to say, &lsquo;Your sins are forgiven,&rsquo; or to say, &lsquo;Get up and walk&rsquo;? But I want you to know that <mark class="hl-faithful">the Son of Man has authority on earth to forgive sins.</mark>&rdquo; So he said to the paralyzed man, &ldquo;I tell you, get up, take your mat and go home.&rdquo; Immediately he stood up in front of them, took what he had been lying on and went home praising God. Everyone was amazed and gave praise to God. They were filled with awe and said, &ldquo;We have seen remarkable things today.&rdquo;</p>
+        </div>
+        <div class="cmpmore"><button type="button" class="read-more-btn" data-target="bible-prose">Read more &darr;</button></div>
+      </div>
+      <div class="cmpcol">
+        <div class="cmphead"><b>Crafted Story</b><span class="wcount">208 words</span></div>
+        <p class="cmpref">Adapted for oral retelling</p>
+        <div class="cmptext" id="crafted-prose">
+          <p>One day Jesus was in a house teaching about God, and there were lots of people who came to listen to him, <mark class="hl-interesting">so much so that people were spilling out of the house</mark>.</p>
+          <p>While he was teaching, some people brought a paralyzed man on a stretcher to be healed by Jesus. But since the house was so full, they couldn&rsquo;t get to Jesus, so they went on the roof and <mark class="hl-natural">somehow</mark> made a hole in it and lowered the paralyzed man right in front of Jesus.</p>
+          <p>When Jesus saw their faith, he looked at the paralyzed man and said, <mark class="hl-faithful">&ldquo;Your sins are forgiven.&rdquo;</mark></p>
+          <p>Now there were some <mark class="hl-understandable">religious leaders</mark> in the crowd. When they heard Jesus say this, they were thinking to themselves, <mark class="hl-natural">&ldquo;What? He can&rsquo;t say that.</mark> Only God can forgive sins.&rdquo;</p>
+          <p><mark class="hl-natural">Well,</mark> Jesus knew what they were thinking and he turned to them and said, &ldquo;What&rsquo;s easier? To say your sins are forgiven, or get up and walk? <mark class="hl-faithful">I&rsquo;ll show you I can forgive sins.</mark>&rdquo;</p>
+          <p>And Jesus turned to the paralyzed man and said, &ldquo;Get up and go home.&rdquo; <mark class="hl-interesting">Immediately, the man jumped up</mark>, grabbed his mat and walked out praising God. And everyone was amazed and said, <mark class="hl-interesting">&ldquo;We have never seen anything like this before.&rdquo;</mark></p>
+        </div>
+        <div class="cmpmore"><button type="button" class="read-more-btn" data-target="crafted-prose">Read more &darr;</button></div>
+      </div>
+    </div>
+    <div class="internalize">
+      <h3>Don't Memorize. Internalize!</h3>
+      <p>The goal isn't to memorize a perfectly adapted script. The goal is to internalize the story so that it becomes a part of you and you retell it easily and naturally in your own words. That's what makes it travel.</p>
+      <a class="internalize-btn" href="story-groups/">Learn the Story Group Process &rarr;</a>
+    </div>
+  </div>
+</section>
+
+${ctaCard({ id: 'cr-cta', h2: 'Open Biblify and craft your first story!', p: 'Choose a passage, such as Paul in Malta from Acts 28:1-10, and Biblify crafts a story for you. You can edit it, then Biblify adds audio and a story image.', shot: 'create-story' })}`,
 
   rep: `
 <section class="sec paper lt" id="rep">
@@ -1264,7 +1522,7 @@ ${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id=
     <p>Open Biblify in your browser and press play. There is nothing to install and no account to make.</p>
     <div class="ctabtns">
       <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
-      <a class="btn line" href="features/">${ic('layout-grid', 18, '#fff')} Features</a>
+      <a class="btn line" href="biblify/">${ic('layout-grid', 18, '#fff')} Learn about Biblify</a>
     </div>
     <p class="smallhelp">Want to help? Email <b>${HELLO}</b></p>
   </div>
@@ -1278,7 +1536,7 @@ ${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id=
     ${mailrow()}
     <div class="ctabtns">
       <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
-      <a class="btn line" href="languages/#rep">${ic('languages', 18, '#fff')} Be a language rep</a>
+      <a class="btn line" href="biblify/languages/#rep">${ic('languages', 18, '#fff')} Be a language rep</a>
     </div>
   </div>
 </section>`,
@@ -1290,18 +1548,21 @@ const GA_ID = 'G-QVHW91KSL2';
 /* Every page shares one head, header, footer and script. depth is how many folders down the
    page lives (0 for the home page), so asset and page links can be made relative. */
 const PAGES = {
-  home: { file: 'index.html', path: '', title: 'storying.app &middot; Oral Bible stories in 40 languages',
-    desc: 'Biblify is an audio-based, mobile-first app of oral Bible stories for illiterate and oral-preference learners, free to listen to today and coming in 40 major languages.',
-    body: () => [S.hero, S.where, S.solution, S.contact].join('\n'), notes: true, hero: true },
-  features: { file: 'features/index.html', path: 'features/', title: 'Features &middot; Build your own DBS app &middot; storying.app',
-    desc: 'Group Mode, custom group steps, shareable playlists and your own stories: what Biblify does.',
-    body: () => S.features },
-  pricing: { file: 'pricing/index.html', path: 'pricing/', title: 'Pricing &middot; Biblify credits &middot; storying.app',
-    desc: 'Listening to Biblify is free. Credits, sold in packs of 10 for $10, pay for new stories, audio, images and translations.',
-    body: () => S.pricing },
-  languages: { file: 'languages/index.html', path: 'languages/', title: 'Languages &middot; 40 major languages &middot; storying.app',
+  home: { file: 'index.html', path: '', title: `storying.app &middot; ${TAGLINE}`,
+    desc: 'Everything you need to tell Bible stories: Biblify, an audio-based DBS app, a library of crafted stories, and guides for Story Groups and crafters.',
+    body: () => [S.hero, S.where, S.solution, S.contact].join('\n'), notes: true, hero: true, preload: true },
+  biblify: { file: 'biblify/index.html', path: 'biblify/', title: 'Biblify &middot; An audio-based DBS app of Bible stories &middot; storying.app',
+    desc: 'Biblify is an audio-based, customizable DBS app of over 150 Bible stories. Group Mode, custom group steps, shareable playlists, your own stories, and what is free or paid.',
+    body: () => [S.bhero, S.build, S.features, S.pricing, S.cta].join('\n'), preload: true },
+  languages: { file: 'biblify/languages/index.html', path: 'biblify/languages/', title: 'Languages &middot; 40 major languages &middot; Biblify &middot; storying.app',
     desc: 'The 40 major languages of Biblify, how a story reaches each one, and how to be a language rep.',
     body: () => [S.langs, S.map, S.every, S.process, S.rep].join('\n') },
+  groups: { file: 'story-groups/index.html', path: 'story-groups/', title: 'Story Groups &middot; How a Story Group works &middot; storying.app',
+    desc: 'A Story Group is a small gathering where people hear a Bible story, retell it and talk it through. The eight steps and the six questions.',
+    body: () => S.groupsPage },
+  crafters: { file: 'for-crafters/index.html', path: 'for-crafters/', title: 'For Crafters &middot; How to craft a Bible story &middot; storying.app',
+    desc: 'How to turn a Bible passage into a story people can hear once and retell: what makes a good crafted story and what spoils one.',
+    body: () => S.craftersPage },
   about: { file: 'about/index.html', path: 'about/', title: 'About &middot; The team and the tech stack &middot; storying.app',
     desc: 'Who is building Biblify, who is still needed, and the tools it is built with.',
     body: () => [S.team, S.stack, S.contactAbout].join('\n') },
@@ -1310,7 +1571,7 @@ const PAGES = {
 function pageHtml(key) {
   const pg = PAGES[key], pre = '../'.repeat(pg.file.split('/').length - 1);
   const canon = OG_URL + pg.path;
-  const navLinks = NAV.map(([p, label]) => `<a href="${pre}${p}"${p === pg.path ? ' class="cur"' : ''}>${label}</a>`).join('');
+  const navLinks = NAV.map(([p, label]) => `<a href="${pre}${p}"${pg.path.startsWith(p) ? ' class="cur"' : ''}>${label}</a>`).join('');
   const out = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1326,7 +1587,7 @@ function pageHtml(key) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${pg.hero ? `<script>
 /* The site used to be one page. Addresses like /#process that were shared before the split go to the page that holds that section now. */
-(function(){var m={'#languages':'languages/','#process':'languages/#process','#features':'features/','#team':'about/#team','#stack':'about/'};var t=m[location.hash];if(t)location.replace(t)})();
+(function(){var m={'#languages':'biblify/languages/','#process':'biblify/languages/#process','#features':'biblify/','#team':'about/#team','#stack':'about/'};var t=m[location.hash];if(t)location.replace(t)})();
 </script>` : ''}
 <title>${pg.title}</title>
 <meta name="description" content="${pg.desc}">
@@ -1334,7 +1595,7 @@ ${pg.hero ? `<script>
 <link rel="canonical" href="${canon}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${LOGOSQ}">
-${pg.hero ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetchpriority="high">` : ''}
+${pg.preload ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetchpriority="high">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="storying.app">
 <meta property="og:url" content="${canon}">
@@ -1343,7 +1604,7 @@ ${pg.hero ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetchpri
 <meta property="og:image" content="${OG_URL}og_image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="storying.app: oral Bible stories in 40 languages">
+<meta property="og:image:alt" content="storying.app: everything you need to tell Bible stories">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${pg.title}">
 <meta name="twitter:description" content="${pg.desc}">
@@ -1355,7 +1616,7 @@ ${pg.hero ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetchpri
   <div class="wrap bar">
     <a class="mk" href="${pre || './'}">
       <img src="${LOGO}" alt="">
-      <span class="mktext"><b>storying<span>.app</span></b><em>A library of oral Bible stories in 40 major languages</em></span>
+      <span class="mktext"><b>storying<span>.app</span></b><em>${TAGLINE}</em></span>
     </a>
     <nav>${navLinks}</nav>
     <a class="navcta" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a>
@@ -1376,7 +1637,7 @@ ${pg.body()}
 <footer>
   <div class="wrap fbar">
     <div class="fm"><img src="${LOGOSQ}" alt="" loading="lazy"><b>storying<span>.app</span></b></div>
-    <div>An audio-based, mobile-first library of oral Bible stories in 40+ languages.</div>
+    <div>Crafted Bible stories, the Biblify app, and guides for Story Groups and crafters.</div>
     <div>${HELLO}</div>
   </div>
   <div class="wrap"><nav class="flinks" aria-label="Footer"><a href="${pre || './'}">Home</a>${navLinks}<a href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a></nav></div>
@@ -1414,6 +1675,16 @@ ${pg.body()}
   mobile.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
   addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
+/* Read more on the Bible text vs crafted story columns (phones only; on wider screens the text is all shown). */
+(function(){
+  [].forEach.call(document.querySelectorAll('.read-more-btn'),function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-target'));
+      var open=t.classList.toggle('expanded');
+      b.innerHTML=open?'Show less &uarr;':'Read more &darr;';
+    });
+  });
+})();
 /* Copy buttons: a mailto link opens whatever mail program the device has set, which is
    often not the one the person uses, so the address is shown and copied instead. */
 (function(){
@@ -1429,7 +1700,7 @@ ${pg.body()}
 </script>
 </body></html>`;
   // Pages in a folder reach the shared assets one level up.
-  return pre ? out.replace(/(src|href)="(assets|features|languages|stories|about)\//g, `$1="${pre}$2/`) : out;
+  return pre ? out.replace(/(src|href)="(assets|biblify|story-groups|for-crafters|stories|about)\//g, `$1="${pre}$2/`) : out;
 }
 
 fs.rmSync('dist', { recursive: true, force: true });
@@ -1443,6 +1714,12 @@ for (const key of Object.keys(PAGES)) {
 // og_image.png is the Open Graph / Twitter card, a hand-designed asset (not a hero
 // screenshot). It is a committed file rather than a build step so a normal build needs
 // no browser.
+/* Addresses from before the 15 December 2026 restructure. Each old page becomes a small redirect, so a link that was shared keeps working. */
+for (const [from, to] of [['features/', 'biblify/'], ['pricing/', 'biblify/#pricing'], ['languages/', 'biblify/languages/']]) {
+  const dest = '/' + to, base = '/' + to.split('#')[0], dflt = to.includes('#') ? '#' + to.split('#')[1] : '';
+  fs.mkdirSync('dist/' + from, { recursive: true });
+  fs.writeFileSync('dist/' + from + 'index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>This page has moved &middot; storying.app</title><meta name="robots" content="noindex"><link rel="canonical" href="${OG_URL}${to.split('#')[0]}"><meta http-equiv="refresh" content="0; url=${dest}"><script>location.replace('${base}'+(location.hash||'${dflt}'))</script></head><body><p>This page has moved to <a href="${dest}">storying.app${dest}</a>.</p></body></html>`);
+}
 fs.copyFileSync('assets/og_image.png', 'dist/og_image.png');
 // favicon.ico is served from the root so tools like Google's favicon fetcher, which look
 // for it directly rather than reading <link rel="icon">, can find it.
