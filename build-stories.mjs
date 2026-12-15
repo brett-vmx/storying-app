@@ -313,7 +313,7 @@ const STORY_IMG = {
   'Matthew|The Two Sons': 'the-two-sons.webp',
   'Matthew|The Vineyard Owner': 'the-vineyard-owner.webp',
   'Matthew|The Great Banquet': 'the-great-banquet.webp',
-  'Matthew|The Ten Virgins': 'the-ten-virgins.webp',
+  'Matthew|The Ten Bridesmaids': 'the-ten-bridesmaids.webp',
   'Matthew|The Talents': 'the-talents.webp',
   'Matthew|The Sheep and the Goats': 'the-sheep-and-the-goats.webp',
   'Mark|The Growing Seed': 'the-growing-seed.webp',
@@ -360,6 +360,7 @@ const ALT_NAMES = {
   'Matthew|How To Pray': ["The Lord's Prayer"],
   'Luke|Two Men Who Prayed': ['The Pharisee and the Tax Collector'],
   'Luke|Jesus Appears to Men on the Road': ['The Road to Emmaus'],
+  'Matthew|The Ten Bridesmaids': ['The Ten Virgins'],
   "Acts|The Coming of God's Promised Spirit": ['Pentecost'],
   "Daniel|Daniel in the Pit of Lions": ["Daniel in the Lion's Den"],
   'Acts|A Whole Province Hears': ['Demons Defeated', 'Seven Sons of Sceva', 'All of Asia Hears', 'Paul in Ephesus'],
@@ -382,6 +383,8 @@ const ALT_NAMES = {
 /* Story addresses ("#slug") that were shared before a retitle, and where they go now. Add a line
    whenever a slug changes during the title review; never remove one. */
 const OLD_SLUGS = {
+  /* Retitled 15 December 2026. */
+  'the-ten-virgins': 'the-ten-bridesmaids',
   /* Retitled 11 December 2026 (final reviews). */
   'pentecost': 'the-coming-of-gods-promised-spirit', 'daniel-in-the-lions-den': 'daniel-in-the-pit-of-lions',
   'demons-defeated': 'a-whole-province-hears',
