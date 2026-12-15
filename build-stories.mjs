@@ -1038,7 +1038,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
   <div class="wrap bar">
     <a class="mk" href="../">
       <img src="../${LOGO}" alt="">
-      <span class="mktext"><b>storying<span>.app</span></b><em>Everything you need to tell Bible stories</em></span>
+      <span class="mktext"><b>storying<span>.app</span></b><em>Resources for Bible storying</em></span>
     </a>
     <nav>${NAV.map(([p, label]) => `<a href="../${p}"${p === 'stories/' ? ' class="cur"' : ''}>${label}</a>`).join('')}</nav>
     <a class="navcta" href="https://biblify.app" target="_blank" rel="noopener">Open Biblify</a>

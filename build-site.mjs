@@ -169,7 +169,7 @@ const footNotes = `<div class="wrap fnotes" id="notes">
 const NAV = [
   ['biblify/', 'Biblify'], ['stories/', 'Library'], ['story-groups/', 'Story Groups'], ['for-crafters/', 'For Crafters'], ['about/', 'About'],
 ];
-const TAGLINE = 'Everything you need to tell Bible stories';
+const TAGLINE = 'Resources for Bible storying';
 
 const CSS = `
 :root{
@@ -852,8 +852,8 @@ a.phone:focus-visible,a.sbframe:focus-visible,a.ctaphone:focus-visible{outline:3
   padding:clamp(34px,5vw,64px) clamp(26px,5vw,64px) 0;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.35)}
 .ctacard .ctatxt{align-self:center;padding-bottom:clamp(34px,5vw,64px)}
 .ctacard .kicker{color:#fff;opacity:.9}
-.ctacard h2{text-align:left;margin:0;font-size:clamp(30px,4.4vw,48px);max-width:15ch}
-.ctacard .ctatxt>p{font-size:clamp(17px,2vw,19px);line-height:1.55;color:#f2f8fa;margin-top:16px;max-width:30em}
+.ctacard h2{text-align:left;margin:0;font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+.ctacard .ctatxt>p{font-size:clamp(17px,2vw,19px);line-height:1.55;color:#f2f8fa;margin-top:16px;max-width:36em;text-wrap:pretty}
 .ctabtns.left{justify-content:flex-start}
 .ctacard .ontheway{font-size:14px;color:#e4f0f5;margin-top:24px;line-height:1.55}
 .ctacard .ontheway b{color:#fff}
@@ -1455,7 +1455,7 @@ ${['group-mode', 'custom-steps', 'story-sets', 'playlists', 'commands', 'create'
   </div>
 </section>
 
-${ctaCard({ id: 'sg-cta', h2: 'Open Biblify and try out Group Mode.' })}`,
+${ctaCard({ id: 'sg-cta', h2: 'Open Biblify and try out Group Mode.', p: 'You can also create your own custom Group Mode steps and questions on Biblify.' })}`,
 
   craftersPage: `
 <section class="sec" id="cr-top">
@@ -1584,7 +1584,7 @@ const GA_ID = 'G-QVHW91KSL2';
    page lives (0 for the home page), so asset and page links can be made relative. */
 const PAGES = {
   home: { file: 'index.html', path: '', title: `storying.app &middot; ${TAGLINE}`,
-    desc: 'Everything you need to tell Bible stories: Biblify, an audio-based DBS app, a library of crafted stories, and guides for Story Groups and crafters.',
+    desc: 'Resources for Bible storying: Biblify, an audio-based DBS app, a library of crafted stories, and guides for Story Groups and crafters.',
     body: () => [S.hero, S.where, S.solution, S.contact].join('\n'), notes: true, hero: true, preload: true },
   biblify: { file: 'biblify/index.html', path: 'biblify/', title: 'Biblify &middot; An audio-based DBS app of Bible stories &middot; storying.app',
     desc: 'Biblify is an audio-based, customizable DBS app of over 150 Bible stories. Group Mode, custom group steps, shareable playlists, your own stories, and what is free or paid.',
@@ -1639,7 +1639,7 @@ ${pg.preload ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetch
 <meta property="og:image" content="${OG_URL}og_image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="storying.app: everything you need to tell Bible stories">
+<meta property="og:image:alt" content="storying.app: resources for Bible storying">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${pg.title}">
 <meta name="twitter:description" content="${pg.desc}">

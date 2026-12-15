@@ -5,7 +5,7 @@ the vision for **Biblify** (the listening app at biblify.app) and send people th
 potential contributors (graphic designers, language coordinators, native-speaker reviewers),
 advisors, and the missionaries and church planters who will use the stories.
 
-**Pages (restructured 15 December 2026).** The tagline is "Everything you need to tell Bible stories" (`TAGLINE` in
+**Pages (restructured 15 December 2026).** The tagline is "Resources for Bible storying" (changed again 15 December 2026) (`TAGLINE` in
 `build-site.mjs`): storying.app is a resource site for people doing Bible storying, with Biblify as the digital
 version. Nav: **Biblify**, **Library**, **Story Groups**, **For Crafters**, **About**, then the Open Biblify call to action.
 - **Home:** Biblify hero ("Introducing Biblify", kept as the announcement), The Need ("739 million people still cannot read
