@@ -940,11 +940,48 @@ a.pil:focus-visible{outline:3px solid var(--tealL);outline-offset:3px}
 .crumb:hover{text-decoration:underline}
 .btn.lineD{border-color:rgba(28,49,68,.45);color:var(--ink)}.btn.lineD:hover{background:rgba(28,49,68,.07)}
 .ftxt .ctabtns.left .btn.primary{color:#fff}
+/* 15 Dec 2026, third pass: light hero on the Biblify page, features as tiles */
+.ftiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,52px);margin-top:clamp(30px,4vw,48px)}
+.ftile{background:#fff;border:1px solid rgba(28,49,68,.14);border-radius:22px;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:22px;scroll-margin-top:84px;box-shadow:0 2px 0 rgba(28,49,68,.04)}
+.ftile .ftxt h3{font-size:clamp(22px,2.2vw,26px);margin-bottom:10px;line-height:1.2}
+.ftile .ftxt p{font-size:16px;margin-bottom:10px}
+.ftile .ftxt .kicker{margin-bottom:10px}
+.ftile .ticks{margin-top:12px;gap:7px}
+.ftile .ticks li{font-size:15.5px}
+.ftile .setlinks{margin:12px 0 0 20px;gap:4px}.ftile .setlinks li{font-size:15.5px}
+.ftile .fshot{order:-1;background:#EAF0F4;border-radius:16px;padding:24px 18px;align-items:center}
+.ftile .fshot .phone{max-width:230px;margin:0 auto}
+.ftile.board{grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(24px,4vw,52px)}
+.ftile.board .ftxt{flex:0 0 32%}
+.ftile.board .fshot{order:0;flex:1;padding:clamp(18px,2.4vw,30px)}
+@media (max-width:1000px){
+  .ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftile:last-child{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .ftiles{grid-template-columns:minmax(0,1fr)}
+  .ftile.board{flex-direction:column;align-items:stretch}
+  .ftile.board .ftxt{flex:none}
+  .ftile.board .fshot{order:-1}
+}
+/* features on navy: the tiles are white, so their text uses the light-section colors */
+.sec .ftile h3{color:var(--ink)}
+.sec .ftile .ftxt p,.sec .ftile .ftxt li{color:var(--ink-s)}
+.sec .ftile .kicker{color:#137F97}
+.sec .ftile .fp.free{color:#137F97;border-color:rgba(19,127,151,.45);background:rgba(26,157,184,.1)}
+.sec .ftile .fp.paid{color:#9B2F5F;border-color:rgba(178,63,114,.45);background:rgba(178,63,114,.08)}
+.numlist{list-style:none;counter-reset:n;display:grid;gap:10px;margin-top:14px}
+.numlist li{counter-increment:n;position:relative;padding-left:32px;font-size:15.5px;line-height:1.55;color:var(--ink-s)}
+.numlist li::before{content:counter(n);position:absolute;left:0;top:.1em;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+/* build tiles on a light section */
+.lt .eqc{background:#fff;border-color:rgba(28,49,68,.16)}
+.lt .eqc b{color:var(--ink)}.lt .eqc span{color:var(--ink-s)}
+.lt .eqo{color:#137F97}
+.lt .eqc.res{background:var(--teal);border-color:var(--teal)}.lt .eqc.res b{color:#fff}
 /* 15 Dec 2026, second pass */
 .credh{text-align:center;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);margin:clamp(40px,5vw,60px) 0 0;line-height:1.2}
 .sgwheel{max-width:420px;margin:clamp(26px,4vw,40px) auto 0}
 .sgwheel img{width:100%;height:auto;display:block}
-#pricing+#also{padding-top:0}
 #sg-process{padding-top:clamp(34px,4vw,50px)}
 .qwrap{max-width:680px}
 .qwrap .qh{font-size:clamp(24px,3.2vw,32px);font-weight:700;color:#fff;margin:0 0 10px;line-height:1.2}
@@ -1010,6 +1047,7 @@ const mailrow = (cls = '') => `<div class="mailrow ${cls}"><span class="mailaddr
 
 
 const board = ap('assets/story-boards/the-samaritan-woman.webp');
+const numlist = a => `<ol class="numlist">${a.map(t => `<li>${t}</li>`).join('')}</ol>`;
 const ticks = a => `<ul class="ticks">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
 const setLinks = `<ul class="setlinks">${SETS.map(([, name, id]) => `<li><a href="${BIBLIFY}/set/${id}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`;
 const FEATS = [
@@ -1017,13 +1055,13 @@ const FEATS = [
     body: `<p>Turn on Group Mode to turn Biblify into an audio-based DBS app following the &ldquo;Three Thirds&rdquo; meeting format of Look Back, Look Up, Look Ahead.</p>`,
     shot: phone('group-mode', 'Biblify in Group Mode, showing step 11 of 15 and a discussion question') },
   { id: 'custom-steps', fp: 'Paid', title: 'Custom Group Mode Steps',
-    body: `<p>Create your own Group Mode steps, then share them with your group or network.</p>${ticks(['Reorder the steps', 'Rename a step', 'Change the wording'])}`,
+    body: `<p>Create your own Group Mode steps, then share them with your group or network.</p>${numlist(['Reorder, reword, delete or add steps.', 'Add audio.'])}`,
     shot: phone('custom-steps', 'The Biblify editor for new Group Mode steps, with Worship, Highs and Lows and Accountability under Look Back') },
   { id: 'story-sets', fp: 'Free', title: 'Story sets',
-    body: `<p>${N_SETS} story sets to start with. Each one opens in Biblify as a playlist you can play straight through, from the first story to the last.</p>${setLinks}`,
+    body: `<p>Biblify has ${N_SETS} prebuilt story sets that you can use as is or customize in your own playlist.</p>${setLinks}`,
     shot: phone('home-sets', 'The Biblify home screen, showing ten featured story sets') },
   { id: 'playlists', fp: 'Free', title: 'Custom Playlists',
-    body: `<p>Create custom shareable playlists for</p>${ticks(['a discipleship path', 'leadership development', 'evangelism', 'Commands of Christ', 'your kids'])}`,
+    body: `<p>Create custom shareable playlists for:</p>${ticks(['a discipleship path', 'leadership development', 'evangelism', 'Commands of Christ', 'your kids'])}`,
     shot: phone('persecution', 'A Biblify playlist called Persecution, with The Gold Statue, The Apostles Persecuted, Stephen is Martyred, Growth and Persecution, and Paul and Silas Escape from Prison') },
   { id: 'commands', fp: 'Free', title: 'Commands of Christ',
     body: `<p>Stories opened from the Commands of Christ playlist include a command verse before the story. You can also create new stories with a command attached to them.</p>`,
@@ -1038,7 +1076,7 @@ const FEATS = [
     body: `<p>Storyboards help you internalize the scenes of a story to help you remember and retell the story. You can also print them out to keep your audience focused.</p>`,
     shot: `<a class="sbframe" href="${STORY_LINK}" target="_blank" rel="noopener" aria-label="Open this story and its storyboard in Biblify"><img src="${board}" alt="A fifteen-panel storyboard of the story of the Samaritan woman at the well, drawn with stick figures and no words" width="1535" height="1024" loading="lazy"></a>` },
   { id: 'topics', fp: 'Free', title: 'Topics',
-    body: `<p>Stories are tagged by topic so that you can do topical studies on</p>${ticks(['money', 'exorcisms', 'humility', 'leadership', 'spiritual warfare', 'persecution', 'suffering and grief', '...and many more!'])}`,
+    body: `<p>Stories are tagged by topic so that you can do topical studies on:</p>${ticks(['money', 'exorcisms', 'humility', 'leadership', 'spiritual warfare', 'persecution', 'suffering and grief', '...and many more!'])}`,
     shot: phone('topics', 'The Biblify search screen, with story types such as Parables, Teachings, Miracles and Healings') },
   { id: 'privacy', fp: 'Free', title: 'Privacy and Security',
     body: `<p>For users in sensitive contexts:</p>${ticks(['Anonymous accounts', 'Incognito mode', 'Turn off analytics', 'Clear history', 'Clear story progress', 'Delete all notes'])}`,
@@ -1064,14 +1102,14 @@ const heroSection = (h1, ghost, shot = ['group-mode', 'Biblify playing the story
   </div>
 </section>`;
 
-const ctaCard = ({ id, h2, p = 'Listening is free. There is nothing to install and no account to make.', second = '', after = '', shot = 'group-mode' }) => `
-<section class="sec paper lt" id="${id}">
+const ctaCard = ({ id, dark = false, h2, p = 'Listening is free. There is nothing to install and no account to make.', second = '', after = '', shot = 'group-mode' }) => `
+<section class="sec${dark ? '' : ' paper lt'}" id="${id}">
   <div class="wrap">
     <div class="ctacard">
       <div class="ctatxt">
         <div class="kicker">Try it yourself</div>
         <h2>${h2}</h2>
-        <p>${p}</p>
+        ${p ? `<p>${p}</p>` : ''}
         <div class="ctabtns left">
           <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
           ${second}
@@ -1085,7 +1123,7 @@ const ctaCard = ({ id, h2, p = 'Listening is free. There is nothing to install a
 
 const S = {
   hero: heroSection('Introducing Biblify', ['biblify/', 'Learn more']),
-  bhero: heroSection('Biblify', ['#pricing', 'See pricing'], ['home-sets', 'The Biblify home screen, showing the featured story sets']),
+  bhero: heroSection('Biblify', ['biblify/languages/', 'See the languages'], ['home-sets', 'The Biblify home screen, showing the featured story sets']),
 
   where: `
 <section class="sec white lt" id="need">
@@ -1313,11 +1351,11 @@ const S = {
 <section class="sec paper lt" id="build">
   <div class="wrap">
     <h2>Build your own DBS app</h2>
-    <p class="sub">With custom stories, custom DBS steps, and custom playlists, you can easily create your own custom shareable DBS app with Biblify.</p>
+    <p class="sub">With Biblify you can create custom playlists of stories, add your own custom DBS steps, and create new stories, giving you a custom DBS app that you can share with the lost, your disciples, and leaders in your network.</p>
     <div class="eq">
       <div class="eqc"><div class="eqi i-teal">${ic('book-open', 22, '#fff')}</div><b>Bible Stories</b><span>Use our library or craft your own from any Bible passage.</span></div>
       <div class="eqo" aria-hidden="true">+</div>
-      <div class="eqc"><div class="eqi i-lav">${ic('users', 22, '#fff')}</div><b>Group Mode</b><span>Keep the built-in questions, or write the ones your group uses.</span></div>
+      <div class="eqc"><div class="eqi i-lav">${ic('users', 22, '#fff')}</div><b>Group Mode (DBS Mode)</b><span>Use our built in DBS questions or add your own.</span></div>
       <div class="eqo" aria-hidden="true">+</div>
       <div class="eqc"><div class="eqi i-pink">${ic('list', 22, '#fff')}</div><b>Playlists</b><span>Put them in order and share them with one link.</span></div>
       <div class="eqo" aria-hidden="true">=</div>
@@ -1330,20 +1368,18 @@ const S = {
 <section class="sec" id="features">
   <div class="wrap">
     <h2>Features</h2>
-  </div>
-</section>
-
-${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id="${f.id}">
-  <div class="wrap ftr${i % 2 === 1 ? ' rev' : ''}">
-    <div class="ftxt">
-      <div class="kicker"><span class="fp ${f.fp.toLowerCase()}">${f.fp}</span></div>
-      <h3>${f.title}</h3>
-      ${f.body}
+    <div class="ftiles">
+${['group-mode', 'custom-steps', 'story-sets', 'playlists', 'commands', 'create', 'storyboards', 'notes', 'topics', 'privacy'].map(id => FEATS.find(f => f.id === id)).map(f => `      <article class="ftile${f.cls ? ' ' + f.cls : ''}" id="${f.id}">
+        <div class="ftxt">
+          <div class="kicker"><span class="fp ${f.fp.toLowerCase()}">${f.fp}</span></div>
+          <h3>${f.title}</h3>
+          ${f.body}
+        </div>
+        <div class="fshot${f.cls ? ' ' + f.cls : ''}">${f.shot}</div>
+      </article>`).join('\n')}
     </div>
-    <div class="fshot${f.cls ? ' ' + f.cls : ''}">${f.shot}</div>
   </div>
-  ${f.after || ''}
-</section>`).join('\n\n')}`,
+</section>`,
 
   pricing: `
 <section class="sec paper lt" id="pricing">
@@ -1372,8 +1408,7 @@ ${FEATS.map((f, i) => `<section class="sec${i % 2 === 0 ? ' paper lt' : ''}" id=
   </div>
 </section>`,
 
-  cta: ctaCard({ id: 'also', h2: 'Open Biblify and build your own DBS app', second: `<a class="btn line" href="biblify/languages/">${ic('languages', 18, '#fff')} See the languages</a>`,
-    after: `<p class="ontheway"><b>On the way:</b> every story in all 40 languages, listening offline, and apps for iPhone and Android.</p>` }),
+  cta: ctaCard({ id: 'also', dark: true, h2: 'Open Biblify to build your own DBS app', p: '' }),
 
   groupsPage: `
 <section class="sec" id="sg-top">
