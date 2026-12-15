@@ -456,6 +456,10 @@ const SET_ORDER = {
      Prodigal Son. An earlier version of this array guessed at three different members for
      the gaps in a stale draft of the set; this is the corrected list. */
   'Stories of Hope': ['L23', 'L53', 'L57', 'F33', 'F52', 'F69', 'F70', 'L47'],
+  /* Kingdom of God is in Bible order, book by book (decided 15 December 2026, matching
+     storying-content/sets/kingdom-of-god.yml): Matthew's parables in chapter order, then Mark's
+     The Growing Seed, then Luke's Jesus and the Children. */
+  'Kingdom of God': ['F39', 'F40', 'F41', 'F42', 'F43', 'F52', 'F56', 'F61', 'F64', 'I15', 'L54'],
 };
 
 /* A harmonized chronological position for every story in the four Gospels, so Grid and
