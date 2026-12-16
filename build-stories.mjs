@@ -1042,7 +1042,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
   <div class="wrap bar">
     <a class="mk" href="../">
       <img src="../${LOGO}" alt="">
-      <span class="mktext"><b>biblestorying<span>.com</span></b><em>Resources for Bible storying</em></span>
+      <span class="mktext"><b>biblestorying<span>.com</span></b></span>
     </a>
     <nav>${NAV.map(([p, label]) => `<a href="../${p}"${p === 'stories/' ? ' class="cur"' : ''}>${label}</a>`).join('')}</nav>
     <a class="navcta" href="https://biblify.app" target="_blank" rel="noopener">Open Biblify</a>
@@ -1105,8 +1105,7 @@ export function storiesPage({ CSS, LOGO, LOGOSQ, OG_URL, NAV, data, text, langNa
 <footer>
   <div class="wrap fbar">
     <div class="fm"><img src="../${LOGOSQ}" alt="" loading="lazy"><b>biblestorying<span>.com</span></b></div>
-    <div>Crafted Bible stories, the Biblify app, and guides for Story Groups and crafters.</div>
-    <div>hello@biblify.app</div>
+    <div>Resources for story crafting, sharing stories, and story groups.</div>
   </div>
 </footer>
 <script>

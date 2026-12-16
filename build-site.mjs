@@ -860,7 +860,9 @@ a.phone:focus-visible,a.sbframe:focus-visible,a.ctaphone:focus-visible{outline:3
 .ctaphone{display:block;width:100%;max-width:290px;margin:0 auto;height:clamp(300px,32vw,400px);overflow:hidden;align-self:end}
 .ctaphone .phone{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0;box-shadow:none;padding-bottom:0}
 .ctaphone .phone img{border-bottom-left-radius:0;border-bottom-right-radius:0}
-@media (max-width:860px){.ctacard{grid-template-columns:minmax(0,1fr)}.ctaphone{height:290px;max-width:250px}}
+/* tall: for a screen whose point of interest (the play button) is far down it, so the card shows more of the phone */
+.ctacard.tall .ctaphone{max-width:262px;height:clamp(400px,34vw,440px)}
+@media (max-width:860px){.ctacard{grid-template-columns:minmax(0,1fr)}.ctaphone{height:290px;max-width:250px}.ctacard.tall .ctaphone{height:430px;max-width:250px}}
 /* pricing: one table, free first, then credits */
 .ptablebox{max-width:680px;margin:0 auto;background:#fff;border:1px solid rgba(28,49,68,.28);border-radius:16px;padding:6px clamp(16px,3vw,30px) 10px}
 .ptable.big{margin:0;font-size:clamp(16px,2vw,18px)}
@@ -1102,10 +1104,10 @@ const heroSection = (h1, ghost, shot = ['group-mode', 'Biblify playing the story
   </div>
 </section>`;
 
-const ctaCard = ({ id, dark = false, h2, p = 'Listening is free. There is nothing to install and no account to make.', second = '', after = '', shot = 'group-mode' }) => `
+const ctaCard = ({ id, dark = false, h2, p = 'Listening is free. There is nothing to install and no account to make.', second = '', after = '', shot = 'group-mode', tall = false }) => `
 <section class="sec${dark ? '' : ' paper lt'}" id="${id}">
   <div class="wrap">
-    <div class="ctacard">
+    <div class="ctacard${tall ? ' tall' : ''}">
       <div class="ctatxt">
         <div class="kicker">Try it yourself</div>
         <h2>${h2}</h2>
@@ -1550,18 +1552,8 @@ ${ctaCard({ id: 'cr-cta', h2: 'Open Biblify and craft your first story!', p: 'Ch
   </div>
 </section>`,
 
-  contact: `
-<section class="sec" id="contact">
-  <div class="wrap">
-    <h2>Listen to a story now</h2>
-    <p>Open Biblify in your browser and press play. There is nothing to install and no account to make.</p>
-    <div class="ctabtns">
-      <a class="btn solid" href="${BIBLIFY}" target="_blank" rel="noopener">${ic('globe', 18, '#12657A')} Open Biblify</a>
-      <a class="btn line" href="biblify/">${ic('layout-grid', 18, '#fff')} Learn about Biblify</a>
-    </div>
-    <p class="smallhelp">Want to help? Email <b>${HELLO}</b></p>
-  </div>
-</section>`,
+  contact: ctaCard({ id: 'home-cta', dark: true, h2: 'Open Biblify and listen to a story now!', p: '', shot: 'now-playing', tall: true,
+    second: `<a class="btn line" href="biblify/">${ic('layout-grid', 18, '#fff')} Learn about Biblify</a>` }),
 
   contactAbout: `
 <section class="sec" id="contact">
@@ -1651,7 +1643,7 @@ ${pg.preload ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetch
   <div class="wrap bar">
     <a class="mk" href="${pre || './'}">
       <img src="${LOGO}" alt="">
-      <span class="mktext"><b>biblestorying<span>.com</span></b><em>${TAGLINE}</em></span>
+      <span class="mktext"><b>biblestorying<span>.com</span></b></span>
     </a>
     <nav>${navLinks}</nav>
     <a class="navcta" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a>
@@ -1672,8 +1664,7 @@ ${pg.body()}
 <footer>
   <div class="wrap fbar">
     <div class="fm"><img src="${LOGOSQ}" alt="" loading="lazy"><b>biblestorying<span>.com</span></b></div>
-    <div>Crafted Bible stories, the Biblify app, and guides for Story Groups and crafters.</div>
-    <div>${HELLO}</div>
+    <div>Resources for story crafting, sharing stories, and story groups.</div>
   </div>
   <div class="wrap"><nav class="flinks" aria-label="Footer"><a href="${pre || './'}">Home</a>${navLinks}<a href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a></nav></div>
   ${pg.notes ? footNotes : ''}
