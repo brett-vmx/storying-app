@@ -1577,28 +1577,28 @@ ${ctaCard({ id: 'cr-cta', h2: 'Open Biblify and craft your first story!', p: 'Ch
 </section>`,
 };
 
-const OG_URL = 'https://storying.app/';
+const OG_URL = 'https://biblestorying.com/';
 const GA_ID = 'G-QVHW91KSL2';
 
 /* Every page shares one head, header, footer and script. depth is how many folders down the
    page lives (0 for the home page), so asset and page links can be made relative. */
 const PAGES = {
-  home: { file: 'index.html', path: '', title: `storying.app &middot; ${TAGLINE}`,
+  home: { file: 'index.html', path: '', title: `biblestorying.com &middot; ${TAGLINE}`,
     desc: 'Resources for Bible storying: Biblify, an audio-based DBS app, a library of crafted stories, and guides for Story Groups and crafters.',
     body: () => [S.hero, S.where, S.solution, S.contact].join('\n'), notes: true, hero: true, preload: true },
-  biblify: { file: 'biblify/index.html', path: 'biblify/', title: 'Biblify &middot; An audio-based DBS app of Bible stories &middot; storying.app',
+  biblify: { file: 'biblify/index.html', path: 'biblify/', title: 'Biblify &middot; An audio-based DBS app of Bible stories &middot; biblestorying.com',
     desc: 'Biblify is an audio-based, customizable DBS app of over 150 Bible stories. Group Mode, custom group steps, shareable playlists, your own stories, and what is free or paid.',
     body: () => [S.bhero, S.build, S.features, S.pricing, S.cta].join('\n'), preload: true },
-  languages: { file: 'biblify/languages/index.html', path: 'biblify/languages/', title: 'Languages &middot; 40 major languages &middot; Biblify &middot; storying.app',
+  languages: { file: 'biblify/languages/index.html', path: 'biblify/languages/', title: 'Languages &middot; 40 major languages &middot; Biblify &middot; biblestorying.com',
     desc: 'The 40 major languages of Biblify, how a story reaches each one, and how to be a language rep.',
     body: () => [S.langs, S.map, S.every, S.process, S.rep].join('\n') },
-  groups: { file: 'story-groups/index.html', path: 'story-groups/', title: 'Story Groups &middot; How a Story Group works &middot; storying.app',
+  groups: { file: 'story-groups/index.html', path: 'story-groups/', title: 'Story Groups &middot; How a Story Group works &middot; biblestorying.com',
     desc: 'A Story Group is a small gathering where people hear a Bible story, retell it and talk it through. The eight steps and the six questions.',
     body: () => S.groupsPage },
-  crafters: { file: 'for-crafters/index.html', path: 'for-crafters/', title: 'For Crafters &middot; How to craft a Bible story &middot; storying.app',
+  crafters: { file: 'for-crafters/index.html', path: 'for-crafters/', title: 'For Crafters &middot; How to craft a Bible story &middot; biblestorying.com',
     desc: 'How to turn a Bible passage into a story people can hear once and retell: what makes a good crafted story and what spoils one.',
     body: () => S.craftersPage },
-  about: { file: 'about/index.html', path: 'about/', title: 'About &middot; The team and the tech stack &middot; storying.app',
+  about: { file: 'about/index.html', path: 'about/', title: 'About &middot; The team and the tech stack &middot; biblestorying.com',
     desc: 'Who is building Biblify, who is still needed, and the tools it is built with.',
     body: () => [S.team, S.stack, S.contactAbout].join('\n') },
 };
@@ -1632,14 +1632,14 @@ ${pg.hero ? `<script>
 <link rel="apple-touch-icon" href="${LOGOSQ}">
 ${pg.preload ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetchpriority="high">` : ''}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="storying.app">
+<meta property="og:site_name" content="biblestorying.com">
 <meta property="og:url" content="${canon}">
 <meta property="og:title" content="${pg.title}">
 <meta property="og:description" content="${pg.desc}">
 <meta property="og:image" content="${OG_URL}og_image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="storying.app: resources for Bible storying">
+<meta property="og:image:alt" content="biblestorying.com: resources for Bible storying">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${pg.title}">
 <meta name="twitter:description" content="${pg.desc}">
@@ -1651,7 +1651,7 @@ ${pg.preload ? `<link rel="preload" as="image" href="${BIB('group-mode')}" fetch
   <div class="wrap bar">
     <a class="mk" href="${pre || './'}">
       <img src="${LOGO}" alt="">
-      <span class="mktext"><b>storying<span>.app</span></b><em>${TAGLINE}</em></span>
+      <span class="mktext"><b>biblestorying<span>.com</span></b><em>${TAGLINE}</em></span>
     </a>
     <nav>${navLinks}</nav>
     <a class="navcta" href="${BIBLIFY}" target="_blank" rel="noopener">Open Biblify</a>
@@ -1671,7 +1671,7 @@ ${pg.body()}
 </main>
 <footer>
   <div class="wrap fbar">
-    <div class="fm"><img src="${LOGOSQ}" alt="" loading="lazy"><b>storying<span>.app</span></b></div>
+    <div class="fm"><img src="${LOGOSQ}" alt="" loading="lazy"><b>biblestorying<span>.com</span></b></div>
     <div>Crafted Bible stories, the Biblify app, and guides for Story Groups and crafters.</div>
     <div>${HELLO}</div>
   </div>
@@ -1753,7 +1753,7 @@ for (const key of Object.keys(PAGES)) {
 for (const [from, to] of [['features/', 'biblify/'], ['pricing/', 'biblify/#pricing'], ['languages/', 'biblify/languages/']]) {
   const dest = '/' + to, base = '/' + to.split('#')[0], dflt = to.includes('#') ? '#' + to.split('#')[1] : '';
   fs.mkdirSync('dist/' + from, { recursive: true });
-  fs.writeFileSync('dist/' + from + 'index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>This page has moved &middot; storying.app</title><meta name="robots" content="noindex"><link rel="canonical" href="${OG_URL}${to.split('#')[0]}"><meta http-equiv="refresh" content="0; url=${dest}"><script>location.replace('${base}'+(location.hash||'${dflt}'))</script></head><body><p>This page has moved to <a href="${dest}">storying.app${dest}</a>.</p></body></html>`);
+  fs.writeFileSync('dist/' + from + 'index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>This page has moved &middot; biblestorying.com</title><meta name="robots" content="noindex"><link rel="canonical" href="${OG_URL}${to.split('#')[0]}"><meta http-equiv="refresh" content="0; url=${dest}"><script>location.replace('${base}'+(location.hash||'${dflt}'))</script></head><body><p>This page has moved to <a href="${dest}">biblestorying.com${dest}</a>.</p></body></html>`);
 }
 fs.copyFileSync('assets/og_image.png', 'dist/og_image.png');
 // favicon.ico is served from the root so tools like Google's favicon fetcher, which look

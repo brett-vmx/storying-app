@@ -1,12 +1,15 @@
-# storying.app
+# biblestorying.com (was storying.app)
 
-The worker-facing site for **storying.app**. Since 14 December 2026 its main purpose is to share
+The worker-facing site for **biblestorying.com**. It was storying.app until 16 December 2026, when Brett and Todd moved it to
+biblestorying.com (a .com fits a resource site better than a .app, since Biblify is now how people listen). The folder and GitHub
+repo are still named `storying-app`. `storying.app` and `storying.net` should redirect, path for path, to the new domain
+(a Cloudflare redirect rule, not code). `OG_URL` in `build-site.mjs` is the one place the domain lives in code. Since 14 December 2026 its main purpose is to share
 the vision for **Biblify** (the listening app at biblify.app) and send people there. Audience:
 potential contributors (graphic designers, language coordinators, native-speaker reviewers),
 advisors, and the missionaries and church planters who will use the stories.
 
 **Pages (restructured 15 December 2026).** The tagline is "Resources for Bible storying" (changed again 15 December 2026) (`TAGLINE` in
-`build-site.mjs`): storying.app is a resource site for people doing Bible storying, with Biblify as the digital
+`build-site.mjs`): biblestorying.com is a resource site for people doing Bible storying, with Biblify as the digital
 version. Nav: **Biblify**, **Library**, **Story Groups**, **For Crafters**, **About**, then the Open Biblify call to action.
 - **Home:** Biblify hero ("Introducing Biblify", kept as the announcement), The Need ("739 million people still cannot read
   it, and 5.7 billion people would rather listen to the Bible than read it"), The Solution (Bible storying, with three links
@@ -27,7 +30,7 @@ version. Nav: **Biblify**, **Library**, **Story Groups**, **For Crafters**, **Ab
 - **`/about/`** (VMX Media and e3 Storying, team, tech stack) and **`/stories/`** (the library, now titled Library).
 - **Old addresses:** `/features/`, `/pricing/` and `/languages/` are small redirect pages written by the build (they keep a
   `#hash`), and the home page's old `#section` script points at the new homes.
-storying.app may link to Biblify; Biblify never links back. Contact is **hello@biblify.app**, shown as text with a
+biblestorying.com may link to Biblify; Biblify never links back. Contact is **hello@biblify.app**, shown as text with a
 Copy button, never a mailto button. The set domains (creationtochrist.app and the rest) are no longer promoted here; the plan
 is to redirect them to Biblify set pages.
 

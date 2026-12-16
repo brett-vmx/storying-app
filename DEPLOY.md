@@ -1,4 +1,7 @@
-# Deploying storying.app
+# Deploying biblestorying.com (first written for storying.app)
+
+> **Moved 16 December 2026:** the site now lives at **biblestorying.com**. The steps below were written for storying.app and still describe how a domain is attached to the Cloudflare project; read "storying.app" as the domain being attached. storying.app and storying.net now redirect to biblestorying.com.
+
 
 Cloudflare Pages, connected to a Git repository. Once this is set up, publishing a change
 is `git push` and nothing else. No zips, no uploads, no dashboard.

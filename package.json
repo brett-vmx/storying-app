@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Pitch page for storying.app. Builds a single self-contained HTML file.",
+  "description": "Pitch page for biblestorying.com (was storying.app). Builds a single self-contained HTML file.",
   "scripts": {
     "build": "node build-site.mjs",
     "assets": "node gen-assets.mjs",
