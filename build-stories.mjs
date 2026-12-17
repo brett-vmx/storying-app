@@ -361,6 +361,7 @@ const ALT_NAMES = {
   'Luke|Two Men Who Prayed': ['The Pharisee and the Tax Collector'],
   'Luke|Jesus Appears to Men on the Road': ['The Road to Emmaus'],
   'Matthew|The Ten Bridesmaids': ['The Ten Virgins'],
+  'John|Feeding the 5,000': ['Feeding the 5000'],
   'Acts|Baptism of God\'s Spirit': ['Baptism of the Holy Spirit'],
   "Acts|The Coming of God's Promised Spirit": ['Pentecost'],
   "Daniel|Daniel in the Pit of Lions": ["Daniel in the Lion's Den"],
