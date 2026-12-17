@@ -184,7 +184,7 @@ const STORY_IMG = {
   'Acts|"I have many people in this city"': 'i-have-many-people-in-this-city.webp',
   'Acts|Paul Returns to Antioch': 'paul-returns-to-antioch.webp',
   'Acts|The Eloquent Apollos': 'the-eloquent-apollos.webp',
-  'Acts|Baptism of the Holy Spirit': 'baptism-of-the-holy-spirit-pj.webp',
+  'Acts|Baptism of God\'s Spirit': 'baptism-of-the-holy-spirit-pj.webp',
   'Acts|A Whole Province Hears': 'a-whole-province-hears.webp',
   'Acts|The Riot': 'the-riot.webp',
   'Acts|Paul in Macedonia': 'paul-in-macedonia.webp',
@@ -361,6 +361,7 @@ const ALT_NAMES = {
   'Luke|Two Men Who Prayed': ['The Pharisee and the Tax Collector'],
   'Luke|Jesus Appears to Men on the Road': ['The Road to Emmaus'],
   'Matthew|The Ten Bridesmaids': ['The Ten Virgins'],
+  'Acts|Baptism of God\'s Spirit': ['Baptism of the Holy Spirit'],
   "Acts|The Coming of God's Promised Spirit": ['Pentecost'],
   "Daniel|Daniel in the Pit of Lions": ["Daniel in the Lion's Den"],
   'Acts|A Whole Province Hears': ['Demons Defeated', 'Seven Sons of Sceva', 'All of Asia Hears', 'Paul in Ephesus'],
@@ -383,6 +384,8 @@ const ALT_NAMES = {
 /* Story addresses ("#slug") that were shared before a retitle, and where they go now. Add a line
    whenever a slug changes during the title review; never remove one. */
 const OLD_SLUGS = {
+  /* Retitled 17 December 2026. */
+  'baptism-of-the-holy-spirit': 'baptism-of-gods-spirit',
   /* Retitled 15 December 2026. */
   'the-ten-virgins': 'the-ten-bridesmaids',
   /* Retitled 11 December 2026 (final reviews). */
